@@ -1,7 +1,13 @@
-import React from 'react'
+import { configureStore } from "@reduxjs/toolkit";
 
-export default function Store() {
-  return (
-    <div>store</div>
-  )
-}
+import authSliceReducer from './AuthSlice'
+import cartSliceReducer from './CartSlice'
+
+const store=configureStore({
+    reducer:{
+        auth:authSliceReducer,
+        cart:cartSliceReducer,
+    }
+})
+
+export default store
