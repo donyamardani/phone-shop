@@ -1,98 +1,45 @@
-import React from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { Link } from 'react-router-dom'
-import { FaCartPlus } from 'react-icons/fa'
+import React, { useState } from 'react'
 import { CgProfile } from 'react-icons/cg'
+import { FaCartPlus } from 'react-icons/fa'
+import { useDispatch, useSelector } from 'react-redux'
+import { Link, useNavigate } from 'react-router-dom'
 import { logout } from '../../Store/AuthSlice'
 
 export default function Navbar() {
-  const { token } = useSelector((state) => state.auth)
-  const cartLength = useSelector((state) => state.cart.items).length
-  const dispatch = useDispatch()
-
+    const {token}=useSelector(state=>state.auth)
+    const dispatch=useDispatch()
+    const cartLength=useSelector(state=>state.cart.items).length
+    const navigate=useNavigate()
+    const [searchInp,setSearchInp]=useState('')
+    const [searchResult,setSearchResult]=useState()
   return (
-    <nav className="w-full backdrop-blur-lg bg-white/70 shadow-md px-10 py-4 flex items-center justify-between sticky top-0 z-50">
-
-      {/* Logo */}
-      <h1 className="text-3xl font-extrabold text-blue-700 tracking-wide hover:scale-105 transition-transform">
-        <Link to="/">Phone-Shop</Link>
-      </h1>
-
-      {/* Links */}
-      <ul className="flex items-center gap-8 font-semibold text-gray-700">
+    <nav className='fixed top-0 w-full z-50 backdrop-blur-lg bg-white/80 border-b border-gray-200'>
+        <div className='flex max-w-7xl mx-auto items-center justify-between py-3 px-6'>
+        <Link to={'/'} className='text-2xl font-bold bg-linear-to-tr from-teal-500 to-indigo-500 bg-clip-text text-transparent hover:scale-110 transition'>E-Comerce</Link>
+     <div>
+        <ul className='hidden md:flex items-center gap-8 font-medium text-gray-700'>
+            <li ><Link className='hover:text-teal-600 transition' to={'/'}>Home</Link></li>
+            <li ><Link className='hover:text-teal-600 transition' to={'/products/all/all-category'}>Products</Link></li>
+            {token ?  <li > <button className='rounded-full text-red-500 hover:text-red-700 transition' onClick={()=>dispatch(logout())}>Logout</button></li>: <li><Link  className='px-4 py-1.5 rounded-full bg-teal-500 hover:bg-teal-600 transition text-white' to={'/auth'}>Login/Register</Link></li> }
+        </ul>
+     </div>
+     <div className='flex items-center gap-5'>
+        <div className='relative hidden sm:block '>
+        <input type="text" placeholder='search..' 
+        value={searchInp}
+        onChange={(e)=>setSearchInp(e.target.value)}
+        className='w-52 lg:w-64 searchInp bg-gray-100 border border-gray-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 transition'/>
+        <div className='absolute p-2'>
+            {/* result search */}
+        </div>
+    </div>
+        {token && <Link className='text-xl text-gray-600 hover:text-teal-600 transition' to={'/profile'}><CgProfile/></Link>}
+        <div onClick={()=>navigate('/cart')} className='relative text-xl text-gray-600 hover:text-teal-600 hover:scale-110 transition cursor-pointer'>
+          {cartLength !=0 && <span className='absolute -top-2 -right-2 bg-linear-to-r from-red-500 to-pink-500 text-white text-xs rounded-full px-1.5'>{cartLength}</span>}<FaCartPlus/> 
+        </div>
         
-        <li>
-          <Link className="hover:text-blue-600 transition-colors" to="/">Home</Link>
-        </li>
-
-        <li>
-          <Link className="hover:text-blue-600 transition-colors" to="/products/all/all-category">
-            Products
-          </Link>
-        </li>
-
-        {token ? (
-          <li>
-            <button
-              onClick={() => dispatch(logout())}
-              className="px-4 py-1.5 rounded-lg bg-red-500 text-white shadow hover:bg-red-600 transition-colors"
-            >
-              Logout
-            </button>
-          </li>
-        ) : (
-          <li>
-            <Link
-              className="px-4 py-1.5 rounded-lg bg-blue-600 text-white shadow hover:bg-blue-700 transition-colors"
-              to="/auth"
-            >
-              Login/Register
-            </Link>
-          </li>
-        )}
-
-      </ul>
-
-      {/* Right Section */}
-      <div className="flex items-center gap-6">
-
-        {/* Search */}
-        <div className="relative">
-          <input
-            type="text"
-            placeholder="Search products..."
-            className="border border-gray-300 rounded-full px-4 py-1.5 outline-none w-56 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 shadow-sm transition"
-          />
-          <div className="absolute left-0 top-11 bg-white shadow-lg w-full rounded-xl">
-            {/* search result */}
-          </div>
-        </div>
-
-        {/* Icons */}
-        <div className="flex items-center gap-6 text-2xl text-gray-700">
-
-          {token && (
-            <Link
-              to="/profile"
-              className="hover:text-blue-600 transition-colors hover:scale-110"
-            >
-              <CgProfile />
-            </Link>
-          )}
-
-          <div className="relative cursor-pointer hover:text-blue-600 transition-all hover:scale-110">
-            {cartLength !== 0 && (
-              <span className="absolute -top-2 -right-3 bg-red-500 text-white text-xs px-1.5 rounded-full shadow">
-                {cartLength}
-              </span>
-            )}
-            <FaCartPlus />
-          </div>
-
-        </div>
-
-      </div>
-
+     </div>
+     </div>
     </nav>
   )
 }
