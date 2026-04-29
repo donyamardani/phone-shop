@@ -1,14 +1,17 @@
-import React from 'react'
-import { Outlet } from 'react-router-dom'
-import Navbar from '../Components/Navbare'
-import Footer from '../Components/Footer'
+import React from "react";
+import { Outlet } from "react-router-dom";
+import Footer from "../Components/Footer";
+import Navbare from "../Components/Navbare";
 
 export default function Layout() {
   return (
     <>
-       <Navbar/>
-       <Outlet/>
-       <Footer/>
+      <Navbare/>
+      <main className="min-h-svh pt-17.5">
+        <Outlet />
+      </main>
+      
+      <Footer/>
     </>
-  )
+  );
 }
