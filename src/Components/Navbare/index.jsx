@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
 import { logout } from '../../Store/AuthSlice'
 
-export default function Navbar() {
+export default function Navbare() {
     const {token}=useSelector(state=>state.auth)
     const dispatch=useDispatch()
     const cartLength=useSelector(state=>state.cart.items).length
@@ -15,7 +15,7 @@ export default function Navbar() {
   return (
     <nav className='fixed top-0 w-full z-50 backdrop-blur-lg bg-white/80 border-b border-gray-200'>
         <div className='flex max-w-7xl mx-auto items-center justify-between py-3 px-6'>
-        <Link to={'/'} className='text-2xl font-bold bg-linear-to-tr from-teal-500 to-indigo-500 bg-clip-text text-transparent hover:scale-110 transition'>E-Comerce</Link>
+        <Link to={'/'} className='text-2xl font-bold bg-linear-to-tr from-teal-500 to-indigo-500 bg-clip-text text-transparent hover:scale-110 transition'>Phone-Shope</Link>
      <div>
         <ul className='hidden md:flex items-center gap-8 font-medium text-gray-700'>
             <li ><Link className='hover:text-teal-600 transition' to={'/'}>Home</Link></li>

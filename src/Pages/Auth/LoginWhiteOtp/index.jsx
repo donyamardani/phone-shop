@@ -1,7 +1,9 @@
 import React from 'react'
 
-export default function LoginWithOtp() {
+export default function LoginWithOtp({phoneNumber,handlePhoneNumber,handlePageType}) {
   return (
-    <div>LoginWithOtp</div>
+    <>
+    
+    </>
   )
 }
