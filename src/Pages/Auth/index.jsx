@@ -6,16 +6,16 @@ import ForgetPass from './ForgetPass';
 
 export default function Auth() {
   const [phoneNumber,setPhoneNumber]=useState('');
-  const [pageType,setPageType]=useState('firstStep')
+  const [pageType,setPageType]=useState('first-step')
   const handlePageType=(page)=>setPageType(page)
   const handlePhoneNumber=(phoneNumber)=>setPhoneNumber(phoneNumber)
   
   return (
     <>
       {
-        pageType=='firstStep'? <FirstStep phoneNumber={phoneNumber} pageType={pageType} handlePageType={handlePageType} handlePhoneNumber={handlePhoneNumber}/> : 
-        pageType=='otp' ? <LoginWithOtp phoneNumber={phoneNumber} pageType={pageType} handlePageType={handlePageType}/> :
-        pageType=='password' ?  <LoginWithPass phoneNumber={phoneNumber} pageType={pageType} handlePageType={handlePageType}/> : 
+        pageType=='first-step'? <FirstStep phoneNumber={phoneNumber} pageType={pageType} handlePageType={handlePageType} handlePhoneNumber={handlePhoneNumber}/> : 
+        pageType=='otp' ? <LoginWithOtp phoneNumber={phoneNumber} handlePageType={handlePageType}/> :
+        pageType=='password' ?  <LoginWithPass phoneNumber={phoneNumber}  handlePageType={handlePageType}/> : 
          <ForgetPass phoneNumber={phoneNumber}/>
       }
     </>

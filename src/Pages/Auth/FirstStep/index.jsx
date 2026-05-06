@@ -3,7 +3,7 @@ import FetchData from "../../../Utils/FetchDta";
 import notify from "../../../Utils/Notify";
 
 export default function FirstStep({
-  handlePage,
+ handlePageType,
   phoneNumber,
   handlePhoneNumber,
 }) {
@@ -30,7 +30,7 @@ export default function FirstStep({
 
     notify("success", result.message);
     // Adjusting handlePage call based on potential backend responses
-    handlePage(result.data.passwordExist ? "password" : "otp");
+    handlePageType(result.data.passwordExist ? "password" : "otp");
   };
 
   return (
@@ -75,7 +75,7 @@ export default function FirstStep({
 
           <div className="text-sm text-center">
             <span
-              onClick={() => handlePage("forget-pass")}
+              onClick={() => handlePageType("forget-pass")}
               className="font-medium text-teal-600 hover:text-teal-500 cursor-pointer"
             >
               Forget Password?

@@ -1,7 +1,12 @@
 import React from 'react'
 
-export default function LoginWithPass({phoneNumber,handlePhoneNumber,handlePageType}) {
+export default function LoginWithPass({phoneNumber,handlePageType}) {
   return (
-    <div>LoginWithPass</div>
+    <div>
+      <form >
+        <input type="text" placeholder='enter your phone number' readOnly value={phoneNumber} />
+        <input type="text" placeholder='enter your password' value={password}  />
+      </form>
+    </div>
   )
 }

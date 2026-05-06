@@ -3,12 +3,12 @@ import { CgProfile } from 'react-icons/cg'
 import { FaCartPlus } from 'react-icons/fa'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
-import { logout } from '../../Store/AuthSlice'
+import { logout} from '../../Store/AuthSlice'
 
 export default function Navbare() {
-    const {token}=useSelector(state=>state.auth)
+    const {token}=useSelector((state)=> state.auth)
     const dispatch=useDispatch()
-    const cartLength=useSelector(state=>state.cart.items).length
+    const cartLength=useSelector((state)=> state.cart.items).length
     const navigate=useNavigate()
     const [searchInp,setSearchInp]=useState('')
     const [searchResult,setSearchResult]=useState()
@@ -35,7 +35,7 @@ export default function Navbare() {
     </div>
         {token && <Link className='text-xl text-gray-600 hover:text-teal-600 transition' to={'/profile'}><CgProfile/></Link>}
         <div onClick={()=>navigate('/cart')} className='relative text-xl text-gray-600 hover:text-teal-600 hover:scale-110 transition cursor-pointer'>
-          {cartLength !=0 && <span className='absolute -top-2 -right-2 bg-linear-to-r from-red-500 to-pink-500 text-white text-xs rounded-full px-1.5'>{cartLength}</span>}<FaCartPlus/> 
+          {cartLength !==0 && <span className='absolute -top-2 -right-2 bg-linear-to-r from-red-500 to-pink-500 text-white text-xs rounded-full px-1.5'>{cartLength}</span>}<FaCartPlus/> 
         </div>
         
      </div>
