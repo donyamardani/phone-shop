@@ -16,7 +16,7 @@ export default function Auth() {
         pageType=='first-step'? <FirstStep phoneNumber={phoneNumber} pageType={pageType} handlePageType={handlePageType} handlePhoneNumber={handlePhoneNumber}/> : 
         pageType=='otp' ? <LoginWithOtp phoneNumber={phoneNumber} handlePageType={handlePageType}/> :
         pageType=='password' ?  <LoginWithPass phoneNumber={phoneNumber}  handlePageType={handlePageType}/> : 
-         <ForgetPass phoneNumber={phoneNumber}/>
+         <ForgetPass phoneNumber={phoneNumber} handlePageType={handlePageType}/>
       }
     </>
   )
