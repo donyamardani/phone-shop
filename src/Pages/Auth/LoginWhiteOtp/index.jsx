@@ -1,35 +1,73 @@
-import React, { useEffect, useState } from "react";
-import notify from "../../../Utils/Notify";
+import React, { useEffect, useRef, useState } from "react";
 import FetchData from "../../../Utils/FetchDta";
+import notify from "../../../Utils/Notify";
 import { useDispatch } from "react-redux";
 import { login } from "../../../Store/AuthSlice";
 
 export default function LoginWithOtp({ phoneNumber, handlePageType }) {
-  const [code, setCode] = useState("");
+  const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [loading, setLoading] = useState(false);
-  const [timer, setTimer] = useState(120);
   const [resendDisabled, setResendDisabled] = useState(true);
+  const [timer, setTimer] = useState(120);
+
+  const inputsRef = useRef([]);
   const dispatch = useDispatch();
 
-  // timer logic
+  /* ================= OTP HANDLERS ================= */
+
+  const handleOtpChange = (value, index) => {
+    if (!/^[0-9]?$/.test(value)) return;
+
+    const newOtp = [...otp];
+    newOtp[index] = value;
+    setOtp(newOtp);
+
+    if (value && index < 5) {
+      inputsRef.current[index + 1]?.focus();
+    }
+  };
+
+  const handleOtpKeyDown = (e, index) => {
+    if (e.key === "Backspace" && otp[index] === "" && index > 0) {
+      inputsRef.current[index - 1]?.focus();
+    }
+  };
+
+  /* ================= TIMER ================= */
+
   useEffect(() => {
-    let countDown;
+    let interval;
+
     if (resendDisabled && timer > 0) {
-      countDown = setInterval(() => {
+      interval = setInterval(() => {
         setTimer((prev) => prev - 1);
       }, 1000);
-    } else if (timer === 0) {
+    }
+
+    if (timer === 0) {
       setResendDisabled(false);
     }
-    return () => clearInterval(countDown);
-  }, [resendDisabled, timer]);
+
+    return () => clearInterval(interval);
+  }, [timer, resendDisabled]);
+
+  /* ================= VERIFY ================= */
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
-    if (!phoneNumber.trim()) {
-      notify("error", "Please enter your phone number");
+    const code = otp.join("");
+
+    if (!phoneNumber?.trim()) {
+      notify("error", "Phone number not found");
+      setLoading(false);
+      return;
+    }
+
+    if (code.length !== 6) {
+      notify("error", "Enter complete 6-digit code");
+      setLoading(false);
       return;
     }
 
@@ -41,6 +79,7 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
 
     if (!result.success) {
       notify("error", result.message);
+      setOtp(["", "", "", "", "", ""]);
       setLoading(false);
       return;
     }
@@ -50,95 +89,111 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
     setLoading(false);
   };
 
+  /* ================= RESEND ================= */
+
   const resendCode = async () => {
     const result = await FetchData("auth/resend-code", {
       method: "POST",
       headers: { "Content-type": "application/json" },
       body: JSON.stringify({ phoneNumber }),
     });
+
     notify(result.success ? "success" : "error", result.message);
-    setCode("");
-    setResendDisabled(true);
-    setTimer(120);
+
+    if (result.success) {
+      setOtp(["", "", "", "", "", ""]);
+      setResendDisabled(true);
+      setTimer(120);
+    }
   };
 
-  const formatTimer = (seconds) => {
-    const m = Math.floor(seconds / 60);
-    const s = seconds % 60;
+  const formatTimer = (sec) => {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   };
 
+  /* ================= UI ================= */
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <div className="w-full max-w-md backdrop-blur-lg bg-white/80 border border-gray-200 rounded-2xl shadow-xl p-8">
-        <h2 className="text-center text-2xl font-bold mb-6 bg-liner-to-r from-teal-500 to-indigo-500 bg-clip-text text-transparent">
+      <div className="w-full max-w-md bg-white/80 backdrop-blur-lg border border-gray-200 rounded-2xl shadow-lg p-8">
+
+        <h2 className="text-2xl font-bold text-center mb-6 bg-linear-to-r from-indigo-500 to-teal-500 text-transparent bg-clip-text">
           Verify Your Number
         </h2>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Phone Number (read only) */}
+        <form onSubmit={handleSubmit} className="space-y-6">
+
+          {/* Phone Number */}
           <div>
-            <label className="block text-sm text-gray-600 mb-1">
+            <label className="text-sm text-gray-600 mb-1 block">
               Phone Number
             </label>
             <input
               type="text"
               readOnly
               value={phoneNumber}
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl bg-gray-100 text-gray-700 cursor-not-allowed"
+              className="w-full px-4 py-2 rounded-xl border border-gray-200 bg-gray-100 text-gray-600"
             />
           </div>
 
-          {/* OTP Code */}
+          {/* OTP Boxes */}
           <div>
-            <label className="block text-sm text-gray-600 mb-1">
-              Enter OTP Code
+            <label className="text-sm text-gray-600 mb-2 block">
+              Verification Code
             </label>
-            <input
-              type="text"
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
-              placeholder="Enter the 6-digit code"
-            />
-          </div>
 
-          {/* Resend Button + Timer */}
-          <div className="flex items-center justify-between text-sm">
+            <div className="flex justify-between">
+              {otp.map((value, index) => (
+                <input
+                  key={index}
+                  ref={(el) => (inputsRef.current[index] = el)}
+                  type="text"
+                  maxLength="1"
+                  value={value}
+                  onChange={(e) => handleOtpChange(e.target.value, index)}
+                  onKeyDown={(e) => handleOtpKeyDown(e, index)}
+                  className="w-12 h-12 text-center text-xl font-semibold border border-gray-300 rounded-xl bg-white focus:ring-2 focus:ring-indigo-500 outline-none"
+                />
+              ))}
+            </div>
+
+            {/* Resend */}
             <button
               type="button"
               onClick={resendCode}
               disabled={resendDisabled}
-              className={`${
-                resendDisabled
-                  ? "text-gray-400 cursor-not-allowed"
-                  : "text-teal-600 hover:text-teal-700"
-              } font-semibold transition`}
+              className={
+                "mt-3 w-full py-2 rounded-xl text-white font-semibold transition " +
+                (resendDisabled
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-indigo-500 hover:bg-indigo-600")
+              }
             >
-              Resend Code
+              {resendDisabled
+                ? `Wait (${formatTimer(timer)})`
+                : "Resend Code"}
             </button>
-
-            {resendDisabled && (
-              <p className="text-gray-500">Resend in {formatTimer(timer)}</p>
-            )}
           </div>
 
-          {/* Submit Button */}
+          {/* Submit */}
           <button
             type="submit"
-            disabled={loading || !code}
-            className="w-full py-2 rounded-xl bg-teal-500 text-white font-semibold hover:bg-teal-600 active:scale-[.97] transition disabled:opacity-60"
+            disabled={loading}
+            className="w-full py-2 rounded-xl bg-teal-500 text-white font-semibold hover:bg-teal-600 transition disabled:opacity-50"
           >
-            {loading ? "Verifying..." : "Submit"}
+            {loading ? "Verifying..." : "Login"}
           </button>
 
-          {/* Wrong number link */}
+          {/* Wrong number */}
           <p
             onClick={() => handlePageType("first-step")}
-            className="text-center text-sm text-teal-600 hover:text-teal-700 cursor-pointer mt-3"
+            className="text-center text-sm text-teal-600 hover:text-teal-700 cursor-pointer"
           >
             Wrong number? Click here
           </p>
+
         </form>
       </div>
     </div>
