@@ -18,9 +18,12 @@ const authSlice=createSlice({
             state.token=null
             state.user=null
             localStorage.removeItem("token")
+        },
+        updateUser:(state,action)=>{
+            state.user=action.payload
         }
     }
 })
 
 export default authSlice.reducer
-export const {login,logout}=authSlice.actions
+export const {login,logout,updateUser}=authSlice.actions
