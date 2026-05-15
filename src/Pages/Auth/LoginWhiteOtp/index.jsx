@@ -7,8 +7,8 @@ import { login } from "../../../Store/AuthSlice";
 export default function LoginWithOtp({ phoneNumber, handlePageType }) {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [loading, setLoading] = useState(false);
-  const [resendDisabled, setResendDisabled] = useState(true);
-  const [timer, setTimer] = useState(120);
+  const [resendDisabled, setResendDisabled] = useState(false);
+  const [timer, setTimer] = useState(0);
 
   const inputsRef = useRef([]);
   const dispatch = useDispatch();
@@ -52,22 +52,24 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
   }, [timer, resendDisabled]);
 
   /* ================= VERIFY ================= */
-
+ 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-
+    
     const code = otp.join("");
 
     if (!phoneNumber?.trim()) {
       notify("error", "Phone number not found");
       setLoading(false);
+     
       return;
     }
 
     if (code.length !== 6) {
       notify("error", "Enter complete 6-digit code");
       setLoading(false);
+     
       return;
     }
 
@@ -81,12 +83,14 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
       notify("error", result.message);
       setOtp(["", "", "", "", "", ""]);
       setLoading(false);
+      
       return;
     }
 
     notify("success", result.message);
     dispatch(login(result.data));
     setLoading(false);
+    
   };
 
   /* ================= RESEND ================= */
@@ -103,7 +107,7 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
     if (result.success) {
       setOtp(["", "", "", "", "", ""]);
       setResendDisabled(true);
-      setTimer(120);
+      setTimer(60);
     }
   };
 
