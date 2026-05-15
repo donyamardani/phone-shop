@@ -27,9 +27,7 @@ export default function FirstStep({
       notify("error", result.message);
       return;
     }
-
-    notify("success", result.message);
-    // Adjusting handlePage call based on potential backend responses
+    
     handlePageType(result.data.passwordExist ? "password" : "otp");
   };
 

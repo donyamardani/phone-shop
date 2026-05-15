@@ -1,1 +1,24 @@
+
+.discount-swiper .swiper-button-next,
+.discount-swiper .swiper-button-prev {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  transition: 0.3s;
+}
+
+.discount-swiper .swiper-button-next:hover,
+.discount-swiper .swiper-button-prev:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.discount-swiper .swiper-button-next::after,
+.discount-swiper .swiper-button-prev::after {
+  font-size: 16px;
+  font-weight: bold;
+}
+
 @import 'tailwindcss'
+
