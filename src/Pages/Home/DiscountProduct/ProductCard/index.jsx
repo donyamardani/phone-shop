@@ -95,7 +95,7 @@ export default function ProductCard({
                 text-indigo-600
               "
             >
-              {priceAfterDiscount?.toLocaleString()} تومان
+              {priceAfterDiscount?.toLocaleString()}$
             </span>
 
             {discountPercent > 0 && (
@@ -123,7 +123,7 @@ export default function ProductCard({
               transition
             "
           >
-            مشاهده
+           details
           </button>
         </div>
       </div>

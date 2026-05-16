@@ -1,61 +1,58 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from 'react';
+import { SwiperSlide,Swiper } from 'swiper/react'; // Import SwiperSlide
+import FetchData from '../../../Utils/FetchDta';
+import { useNavigate } from 'react-router-dom';
 
-import { Swiper, SwiperSlide } from "swiper/react";
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/autoplay'; // Import autoplay styles
 
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
-
-import FetchData from "../../../Utils/FetchDta";
-import MainSkeleton from "./MainSkeleton";
+// Import Swiper modules
+import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import MainSkeleton from './MainSkeleton';
 
 export default function MainSlider() {
-  const [slider, setSlider] = useState([]);
+  const [sliders, setSlider] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
-    (
-    async () => {
-      const result = await FetchData("sliders?path=home&limit=20&page=1");
-
-      if (result?.success) {
-        setSlider(result.data);
-      }
-    }
-  )()
+    (async () => {
+       const result = await FetchData('sliders?limit=20&page=1');
+        setSlider(result.data || []);
+    })()
   }, []);
+const items = sliders.map(sl => (
+  <SwiperSlide key={sl._id} className="w-full h-full">
+    <img
+      src={import.meta.env.VITE_BASE_FILE + sl.image}
+      alt={sl.title}
+      className="w-full h-full object-cover"
+    />
+  </SwiperSlide>
+));
 
-  const items = slider?.map(sl => (
-    <SwiperSlide className='w-full h-full' key={sl._id}  >
-      <img src={import.meta.env.VITE_BASE_FILE + sl.image} alt={sl.title} className='w-full h-full object-cover' /> {/* Added object-cover */}
-    </SwiperSlide>
-  )) || []; 
-  if(slider.length==0)return <MainSkeleton/>
-
+  if(sliders.length==0)return <MainSkeleton/>
   return (
-    <section className="w-full bg-white py-6">
-      <div className="w-[95%] md:w-[92%] lg:w-[90%] mx-auto">
-       <h2>main slider</h2>
-        <Swiper
-          modules={[Navigation, Pagination, Autoplay]}
-          spaceBetween={10}
-          slidesPerView={1}
-          loop={true}
-          navigation={true}
-          pagination={{ clickable: true }}
-          autoplay={{
-            delay: 5000,
-            disableOnInteraction: false,
-          }}
-          className="rounded-2xl overflow-hidden shadow-md"
-        >
-          {items}
-        </Swiper>
 
-      </div>
-    </section>
+    <Swiper
+      modules={[Navigation, Pagination, Autoplay]} 
+      spaceBetween={10} 
+      slidesPerView={1}
+      loop={sliders.length > 2} 
+      autoplay={{
+        delay: 5000, // Autoplay delay in ms (e.g., 5 seconds)
+        disableOnInteraction: false, // Keep autoplaying even after user interaction
+      }}
+      pagination={{
+        clickable: true, // Allow clicking on pagination dots
+      }}
+      navigation={true} // Enable navigation arrows
+      className={'w-[90%] h-[70vh] mx-auto rounded-2xl my-4 overflow-hidden'} // Your existing class for styling
+    >
+     
+      {items}
+    </Swiper>
   );
 }
