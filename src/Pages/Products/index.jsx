@@ -5,13 +5,13 @@ import ProductCard from "./ProductsCard";
 import Loading from "../../Components/Loading";
 
 export default function Products() {
-  const [products, setProducts] = useState([]); // Initialize with empty array
+  const [products, setProducts] = useState([]); 
   const [sort, setSort] = useState("-createdAt");
   const [page, setPage] = useState(1);
   const [price, setPrice] = useState([0, 10000]);
-  const [productCount, setProductCount] = useState(0); // Initialize with 0
+  const [productCount, setProductCount] = useState(0); 
   const { categoryId } = useParams();
-  const itemsPerPage = 10; // Number of products per page
+  const itemsPerPage = 10;
 
   useEffect(() => {
     (async () => {

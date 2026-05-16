@@ -38,14 +38,10 @@ export default function ProductCard({
     return render
   };
 
-  const slugTitle = title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 
   return (
     <div
-      onClick={() => navigate(`/product-details/${id}/${slugTitle}`)}
+      onClick={() => navigate(`/product-details/${id}/${title.replaceAll(' ','-')}`)}
       className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 ease-in-out p-4 flex flex-col h-full cursor-pointer group border border-transparent hover:border-blue-500"
     >
       <div className="relative aspect-square mb-4 overflow-hidden rounded-lg">
@@ -69,7 +65,7 @@ export default function ProductCard({
         </div>
       </div>
 
-      <div className="flex flex-col flex-grow justify-between">
+      <div className="flex flex-col grow justify-between">
         <div>
           <h2 className="text-gray-800 font-semibold text-lg mb-1 line-clamp-2">
             {title}

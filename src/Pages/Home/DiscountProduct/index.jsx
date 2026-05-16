@@ -42,7 +42,7 @@ export default function DiscountProduct() {
     )) || [];
 
   return (
-    <div className="w-full relative max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl shadow-xl my-10">
+    <div className="w-full relative max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 bg-linear-to-br from-blue-50 to-purple-50 rounded-2xl shadow-xl my-10">
       <h2 className="text-3xl font-extrabold text-center text-gray-800 mb-8">
         🔥 Special Discount Products 🔥
       </h2>
@@ -50,7 +50,7 @@ export default function DiscountProduct() {
         modules={[Navigation]}
         spaceBetween={20} 
         slidesPerView={1} 
-        loop={true}
+        loop={products.length > 2}
         navigation={{
           nextEl: ".swiper-button-next-discount",
           prevEl: ".swiper-button-prev-discount", 
@@ -82,8 +82,8 @@ export default function DiscountProduct() {
       >
         {items}
       </Swiper>
-      <div className="swiper-button-prev-discount absolute top-1/2 z-40 left-[5%]  cursor-pointer bg-gray-400 backdrop-blur-3xl rounded-full  text-white  transition-colors duration-300  w-[50px] h-[50px] flex items-center justify-center">prev</div>
-      <div className="swiper-button-next-discount absolute top-1/2 z-40 right-[5%] cursor-pointer bg-gray-400 backdrop-blur-3xl rounded-full  text-white   transition-colors duration-300 w-[50px] h-[50px] flex items-center justify-center">next</div>
+      <div className="swiper-button-prev-discount absolute top-1/2 z-40 left-[5%]  cursor-pointer bg-gray-400 backdrop-blur-3xl rounded-full  text-white  transition-colors duration-300  w-12.5 h-12.5 flex items-center justify-center">prev</div>
+      <div className="swiper-button-next-discount absolute top-1/2 z-40 right-[5%] cursor-pointer bg-gray-400 backdrop-blur-3xl rounded-full  text-white   transition-colors duration-300 w-12.5 h-12.5 flex items-center justify-center">next</div>
     </div>
   );
 }
