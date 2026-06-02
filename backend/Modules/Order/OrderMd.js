@@ -1,72 +1,102 @@
 import mongoose from "mongoose";
-const itemSchema = new mongoose.Schema(
+
+const orderItemSchema = new mongoose.Schema(
   {
     productId: {
-      type: Object,
-      required: [true, "product is required"],
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Product",
+      required: true,
     },
     productVariantId: {
-      type: Object,
-      required: [true, "product Variant is required"],
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "ProductVariant",
+      required: true,
     },
-    categoryId: {
-      type: Object,
-      required: [true, "category is required"],
+
+    // snapshot data
+    title: {
+      type: String,
+      required: true,
     },
-    brandId: {
-      type: Object,
-      required: [true, "brand is required"],
+    image: {
+      type: String,
+      required: true,
     },
+    price: {
+      type: Number,
+      required: true,
+    },
+
     quantity: {
       type: Number,
+      required: true,
       min: 1,
     },
   },
-  { _id: false },
+  { _id: false }
 );
-const orderSchema = new mongoose.Schema({
-  items: {
-    type: [itemSchema],
-    required: [true, "items is required"],
+
+const orderSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    items: {
+      type: [orderItemSchema],
+      required: true,
+    },
+
+    totalPrice: {
+      type: Number,
+      required: true,
+    },
+
+    totalPriceAfterDiscount: {
+      type: Number,
+      required: true,
+    },
+
+    discountCode: {
+      code: String,
+      amount: Number,
+      percentage: Number,
+    },
+
+    freeShipping: {
+      type: Boolean,
+      default: false,
+    },
+
+    address: {
+      fullName: String,
+      phone: String,
+      province: String,
+      city: String,
+      postalCode: String,
+      addressLine: String,
+    },
+
+    status: {
+      type: String,
+      enum: ["pending", "paid", "shipped", "delivered", "failed", "cancelled"],
+      default: "pending",
+    },
+
+    authority: {
+      type: String,
+      default: "",
+    },
+
+    refId: {
+      type: String,
+      default: "",
+    },
   },
-  totalPrice: {
-    type: Number,
-    required: [true, "totalPrice is required"],
-  },
-  totalPriceAfterDiscount: {
-    type: Number,
-    required: [true, "totalPriceAfterDiscount is required"],
-  },
-  status: {
-    type: String,
-    enum: ["pending", "failed", "success"],
-    default: "pending",
-  },
-  userId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: [true, "userId is required"],
-  },
-  authority: {
-    type: String,
-    default: "",
-  },
-  discountCode:{
-    type:Object,
-    default:null
-  },
-  freeShipping:{
-    type:Boolean,
-    default:false
-  },
-  address:{
-    type:Object,
-    required:[true,'address is required']
-  },
-  refId:{
-    type:String,
-    default:''
-  }
-},{timestamps:true});
-const Order=mongoose.model('Order',orderSchema)
-export default Order
+  { timestamps: true }
+);
+
+const Order = mongoose.model("Order", orderSchema);
+export default Order;

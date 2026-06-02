@@ -14,7 +14,7 @@ export default function CategoryCard({ id, title, image }) {
     >
       {image ? (
         <img
-          src={import.meta.env.VITE_BASE_FILE + image}
+          src={import.meta.env.VITE_BASE_FILE + image} 
           alt={title}
           className="w-24 h-24 object-cover rounded-full mb-3 group-hover:scale-105 transition duration-300"
         />

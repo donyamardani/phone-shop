@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import { login } from "../../../Store/AuthSlice";
-import FetchData from "../../../Utils/FetchDta";
+import FetchData from "../../../Utils/FetchData";
 import notify from "../../../Utils/Notify";
 
 export default function LoginWithPass({ phoneNumber, handlePageType }) {
