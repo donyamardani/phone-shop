@@ -2,129 +2,77 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 
 export default function ProductCard({
-  discountPercent,
-  price,
-  priceAfterDiscount,
-  title,
   image,
+  title,
+  priceAfterDiscount,
+  price,
+  discountPercent,
   id,
 }) {
   const navigate = useNavigate();
 
+  const handleNavigate = () => {
+    const slugTitle = title ? title.toLowerCase().replaceAll(' ', '-') : 'product';
+    navigate(`/productDetails/${id}/${slugTitle}`);
+  };
+
+  const formattedPrice = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(price || 0);
+  const formattedPriceAfterDiscount = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(priceAfterDiscount || 0);
+
   return (
     <div
-      onClick={() => navigate(`/product-details/${id}/${title}`)}
-      className="
-        group
-        cursor-pointer
-        bg-white
-        rounded-2xl
-        overflow-hidden
-        shadow-sm
-        hover:shadow-xl
-        transition-all
-        duration-300
-        border
-        border-gray-100
-        hover:-translate-y-1
-      "
+      onClick={handleNavigate}
+      className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 ease-in-out p-4 flex flex-col h-105 cursor-pointer group"
     >
-      {/* Image */}
-      <div className="relative overflow-hidden bg-gray-100">
-        <img
-          src={import.meta.env.VITE_BASE_FILE + image}
-          alt={title}
-          className="
-            w-full
-            h-48 sm:h-56 md:h-60
-            object-cover
-            transition-transform
-            duration-500
-            group-hover:scale-105
-          "
-        />
-
+      
+      <div className="relative h-50 w-full mb-4 shrink-0">
+        {image ? (
+          <img
+            src={import.meta.env.VITE_BASE_FILE + image}
+            alt={title || "Product Image"}
+            className="w-full h-full object-cover rounded-lg"
+            loading="lazy"
+          />
+        ) : (
+          <div className="w-full h-full bg-gray-200 rounded-lg flex items-center justify-center">
+            <span className="text-gray-400 text-sm">No Image</span>
+          </div>
+        )}
         {/* Discount Badge */}
         {discountPercent > 0 && (
-          <span
-            className="
-              absolute
-              top-3
-              left-3
-              bg-red-500
-              text-white
-              text-xs
-              sm:text-sm
-              font-bold
-              px-3
-              py-1
-              rounded-full
-              shadow-md
-            "
-          >
-            %{discountPercent}
+          <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
+            %{discountPercent} OFF
           </span>
         )}
       </div>
 
-      {/* Content */}
-      <div className="p-4 flex flex-col gap-3">
-        {/* Title */}
-        <h2
-          className="
-            text-sm
-            sm:text-base
-            font-semibold
-            text-gray-800
-            line-clamp-2
-            min-h-12
-            group-hover:text-indigo-600
-            transition-colors
-          "
-        >
-          {title}
-        </h2>
+      
+      <div className="flex flex-col flex-1 min-h-0 justify-between">
+        <div className="min-h-0">
+          
+          <h3 className="text-gray-800 font-semibold text-lg mb-1 line-clamp-2 leading-snug">
+            {title || "Untitled Product"}
+          </h3>
 
-        {/* Price Section */}
-        <div className="flex items-center justify-between">
-          <div className="flex flex-col">
-            <span
-              className="
-                text-lg
-                font-bold
-                text-indigo-600
-              "
-            >
-              {priceAfterDiscount?.toLocaleString()}$
+          {/* Prices */}
+          <div className="flex items-baseline space-x-2 mb-2">
+            <span className="text-red-600 font-bold text-xl">
+              {formattedPriceAfterDiscount}
             </span>
-
             {discountPercent > 0 && (
-              <del
-                className="
-                  text-sm
-                  text-gray-400
-                "
-              >
-                {price?.toLocaleString()}
+              <del className="text-gray-500 text-sm">
+                {formattedPrice}
               </del>
             )}
           </div>
+        </div>
 
-          {/* CTA */}
-          <button
-            className="
-              bg-indigo-600
-              text-white
-              text-sm
-              px-4
-              py-2
-              rounded-xl
-              hover:bg-indigo-700
-              transition
-            "
-          >
-           details
-          </button>
+        
+        <div className="pt-3 border-t border-gray-200 flex items-center justify-between shrink-0">
+          <span className="text-sm text-gray-500">More Info</span>
+          <svg className="w-5 h-5 text-gray-400 group-hover:text-blue-500 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
+          </svg>
         </div>
       </div>
     </div>

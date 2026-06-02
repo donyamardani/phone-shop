@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import FetchData from "../../../Utils/FetchDta";
+import FetchData from "../../../Utils/FetchData";
 import notify from "../../../Utils/Notify";
 import { useDispatch } from "react-redux";
 import { login } from "../../../Store/AuthSlice";

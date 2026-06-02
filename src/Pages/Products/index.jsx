@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import FetchData from "../../Utils/FetchDta";
+import FetchData from "../../Utils/FetchData";
 import ProductCard from "./ProductsCard";
 import Loading from "../../Components/Loading";
 
@@ -8,33 +8,51 @@ export default function Products() {
   const [products, setProducts] = useState([]); 
   const [sort, setSort] = useState("-createdAt");
   const [page, setPage] = useState(1);
-  const [price, setPrice] = useState([0, 10000]);
+  // const [price, setPrice] = useState([0, 10000]);
   const [productCount, setProductCount] = useState(0); 
   const { categoryId } = useParams();
-  const itemsPerPage = 10;
+  const itemsPerPage = 10;// Products.js
+const [price, setPrice] = useState([null, null]); 
 
-  useEffect(() => {
-    (async () => {
-      const result = await FetchData(
-        `products?${categoryId !== "all" ? `categoryId=${categoryId}&` : ""}sort=${sort}&minPrice[$gte]=${price[0]}&maxPrice[$lte]=${price[1]}&page=${page}&limit=${itemsPerPage}&populate=defaultProductVariantId,variantIds`,
-      );
+useEffect(() => {
+  (async () => {
+    const params = new URLSearchParams();
+    params.append('sort', sort);
+    params.append('page', page);
+    params.append('limit', itemsPerPage);
+    params.append('populate', 'defaultProductVariantId,categoryId,brandId');
+    
+    // فقط اگر قیمت تنظیم شده
+    if (price[0] !== null) params.append('minPrice[$gte]', price[0]);
+    if (price[1] !== null) params.append('maxPrice[$lte]', price[1]);
+    
+    if (categoryId !== 'all') params.append('categoryId', categoryId);
+
+    const result = await FetchData(`products?${params.toString()}`);
+    
       setProducts(result.data);
       setProductCount(result.count);
-    })();
-  }, [sort, price, page, categoryId]);
+  })();
+}, [sort, price, page, categoryId]);
+  console.log(products)
   const items = products?.map((pr) => (
+    
     <ProductCard
-      avgRating={pr.avgRating}
-      variantIds={pr.variantIds}
-      image={pr.images[0]}
+      avgRating={pr?.avgRating}
+      variantIds={pr?.defaultProductVariantId?.variantId ? [pr.defaultProductVariantId.variantId] : []}
+      image={pr?.images[0]}
       discountPercent={pr?.defaultProductVariantId?.discountPercent}
-      title={pr.title}
-      id={pr._id}
+      title={pr?.title}
+      id={pr?._id}
       price={pr?.defaultProductVariantId?.price}
       priceAfterDiscount={pr?.defaultProductVariantId?.priceAfterDiscount}
-      key={pr._id}
+      key={pr?._id}
     />
-  ));
+    
+  )
+   
+);
+
 
   const handlePriceChange = (e, index) => {
     const newPrice = [...price];
@@ -80,11 +98,12 @@ export default function Products() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-        {products.length > 0 ? (
-          items
-        ) : (
-          <div className="col-span-full text-center text-gray-600 py-10">No products found.</div>
-        )}
+       {products?.length > 0 ? items : (
+  <div className="col-span-full text-center text-gray-600 py-10">
+    No products found.
+  </div>
+)}
+
       </div>
 
       {/* Pagination */}

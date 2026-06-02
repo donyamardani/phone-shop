@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { updateUser } from "../../Store/AuthSlice";
-import FetchData from "../../Utils/FetchDta";
+import FetchData from "../../Utils/FetchData";
 import notify from "../../Utils/Notify";
 
 
@@ -73,7 +73,7 @@ export default function Profile() {
       <div className="w-full max-w-xl bg-white/70 backdrop-blur-xl shadow-xl border border-gray-200 rounded-2xl p-8 space-y-10">
 
        
-        <h1 className="text-3xl font-bold text-center bg-gradient-to-r from-indigo-600 to-teal-500 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-bold text-center bg-linear-to-r from-indigo-600 to-teal-500 bg-clip-text text-transparent">
           Profile Settings
         </h1>
 

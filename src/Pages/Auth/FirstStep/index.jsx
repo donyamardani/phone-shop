@@ -1,5 +1,5 @@
 import React from "react";
-import FetchData from "../../../Utils/FetchDta";
+import FetchData from "../../../Utils/FetchData";
 import notify from "../../../Utils/Notify";
 
 export default function FirstStep({

@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { CgProfile } from 'react-icons/cg'
 import { FaCartPlus } from 'react-icons/fa'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
 import { logout} from '../../Store/AuthSlice'
+import FetchData from '../../Utils/FetchData'
 
 export default function Navbare() {
     const {token}=useSelector((state)=> state.auth)
@@ -11,7 +12,41 @@ export default function Navbare() {
     const cartLength=useSelector((state)=> state.cart.items).length
     const navigate=useNavigate()
     const [searchInp,setSearchInp]=useState('')
-    const [searchResult,setSearchResult]=useState()
+    const [searchResult,setSearchResult]=useState(null);
+   
+useEffect(()=>{
+
+  const handleClick=(e)=>{
+    if(!e.target.closest('.searchInp')){
+      setSearchInp('')
+      setSearchResult(null)
+    }
+  }
+
+  window.addEventListener('click',handleClick)
+
+  return ()=> window.removeEventListener('click',handleClick)
+
+},[])
+    useEffect(()=>{
+
+ 
+      if(searchInp.length<3) return
+      (async()=>{
+        const result=await FetchData(`search?q=${searchInp}`)
+        if(!result.success){setSearchResult('notfound')}else{
+          setSearchResult(result.data)
+        }
+      })()
+    },[searchInp]);
+     const categoryItem=searchResult?.categories?.map((item)=> { return <div key={item._id} onClick={()=>navigate(`/products/${item._id}/${item.title.replaceAll(' ','-')}`)} className='flex items-center justify-between'>
+      <img src={import.meta.env.VITE_BASE_FILE+item.image} alt={item.title} />
+      <span>{item.title}</span>
+     </div>});
+     const productItem=searchResult?.products?.map((item)=>{ return <div key={item._id} onClick={()=>navigate(`/productDetails/${item._id}/${item.title.replaceAll(' ','-')}`)} className='flex items-center justify-between'>
+      <img src={import.meta.env.VITE_BASE_FILE+item.images[0]} alt={item.title} />
+      <span>{item.title}</span>
+     </div>});
   return (
     <nav className='fixed top-0 w-full z-50 backdrop-blur-lg bg-white/80 border-b border-gray-200'>
         <div className='flex max-w-7xl mx-auto items-center justify-between py-3 px-6'>
@@ -29,8 +64,17 @@ export default function Navbare() {
         value={searchInp}
         onChange={(e)=>setSearchInp(e.target.value)}
         className='w-52 lg:w-64 searchInp bg-gray-100 border border-gray-200 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 transition'/>
-        <div className='absolute p-2'>
-            {/* result search */}
+        <div className={`absolute p-2 w-full rounded-md overflow-y-auto transition-all flex flex-col gap-2 ${searchInp?'h-100':'h-0'}`}>
+            {searchInp<3 && 'min 3 character' }
+            {categoryItem?.length>0 && <>
+              <h2>categories</h2>
+              {categoryItem}
+            </>} 
+            {productItem?.length>0 && <>
+              <h2>products</h2>
+              {productItem}
+            </>}
+            {searchInp.length>3 && searchResult=='notfound'? 'NOTFOUND':' ' }
         </div>
     </div>
         {token && <Link className='text-xl text-teal-800 hover:text-teal-600 transition' to={'/profile'}><CgProfile/></Link>}

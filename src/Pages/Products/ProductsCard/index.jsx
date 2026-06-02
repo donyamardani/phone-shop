@@ -13,35 +13,77 @@ export default function ProductCard({
 }) {
   const navigate = useNavigate();
 
-  // Determine variant type and display accordingly
-  const renderVariants = () => {
-    if (!variantIds || variantIds.length === 0) return null;
-    console.log(variantIds)
-    const render = variantIds.map((vr, index) => {
-      if (vr.type == "color") {
-        return <div
+  console.log(
+  id,
+  title
+)
+  // // Determine variant type and display accordingly
+  // const renderVariants = () => {
+  //   if (!variantIds || variantIds.length === 0) return null;
+  //   console.log(variantIds)
+  //   const render = variantIds.map((vr, index) => {
+  //     if (vr.type == "color") {
+  //       return <div
+  //         key={index}
+  //         className={`w-3 h-3 rounded-full border border-gray-300 cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-blue-500 transition-all`}
+  //         style={{backgroundColor:`${vr.value}`}}
+  //         title={vr.value} // Tooltip for color name/code
+  //       ></div>;
+  //     } else {
+  //       return <span
+  //         key={index}
+  //         className="text-xs text-gray-600 px-1.5 py-0.5 border border-gray-300 rounded-sm cursor-pointer hover:bg-gray-200 transition-all"
+  //         title={vr.value}
+  //       >
+  //         {vr.value}
+  //       </span>;
+  //     }
+  //   });
+  //   return render
+  // };
+
+const renderVariants = () => {
+  // ✅ پشتیبانی از هر دو ساختار
+  const variants = variantIds || [];
+  
+  if (!variants || variants.length === 0) return null;
+  
+  return variants.map((vr, index) => {
+    if (!vr) return null;
+    
+    // ✅ بررسی type و value
+    if (vr.type === "color") {
+      return (
+        <div
           key={index}
-          className={`w-3 h-3 rounded-full border border-gray-300 cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-blue-500 transition-all`}
-          style={{backgroundColor:`${vr.value}`}}
-          title={vr.value} // Tooltip for color name/code
-        ></div>;
-      } else {
-        return <span
+          className="w-3 h-3 rounded-full border border-gray-300 cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-blue-500 transition-all"
+          style={{backgroundColor: vr.value}}
+          title={vr.value}
+        />
+      );
+    } else {
+      return (
+        <span
           key={index}
           className="text-xs text-gray-600 px-1.5 py-0.5 border border-gray-300 rounded-sm cursor-pointer hover:bg-gray-200 transition-all"
           title={vr.value}
         >
           {vr.value}
-        </span>;
-      }
-    });
-    return render
-  };
-
+        </span>
+      );
+    }
+  });
+};
+ 
 
   return (
     <div
-      onClick={() => navigate(`/product-details/${id}/${title.replaceAll(' ','-')}`)}
+      
+        onClick={() => {
+  console.log("navigate id:", id)
+  navigate(`/productDetails/${id}/${title.replaceAll(' ','-')}`)
+}}
+       
       className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 ease-in-out p-4 flex flex-col h-full cursor-pointer group border border-transparent hover:border-blue-500"
     >
       <div className="relative aspect-square mb-4 overflow-hidden rounded-lg">

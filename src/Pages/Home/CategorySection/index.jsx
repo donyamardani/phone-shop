@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import FetchData from "../../../Utils/FetchDta";
+import FetchData from "../../../Utils/FetchData";
 import Loading from "../../../Components/Loading";
 import CategoryCard from "./CategoryCard";
 
@@ -10,6 +10,7 @@ export default function CategorySection() {
     (async () => {
       const result = await FetchData("categories?limit=10&page=1");
       setCategories(result.data);
+ 
     })();
   }, []);
 
