@@ -3,10 +3,15 @@ import DiscountCode from "./DiscountCodeMd.js";
 import Cart from "../Cart/CartMd.js";
 
 export const getAll = catchAsync(async (req, res, next) => {
-  const features = new ApiFeatures(DiscountCode, req.query, req.role)
+  // FIX: "search" is not in vanta-api's RESERVED_QUERY_KEYS, so leaving it in
+  // req.query causes ApiFeatures to also add a literal { search: <value> }
+  // match filter (since no document has a "search" field, this always
+  // returns 0 results). Strip it out before constructing ApiFeatures.
+  const { search, ...restQuery } = req.query;
+  const features = new ApiFeatures(DiscountCode, restQuery, req.role)
     .addManualFilters(
-      req.query?.search
-        ? { code: { $regex: req.query.search, $options: "i" } }
+      search
+        ? { code: { $regex: search, $options: "i" } }
         : {},
     )
     .filter()
@@ -15,9 +20,9 @@ export const getAll = catchAsync(async (req, res, next) => {
     .paginate()
     .populate();
   const result = await features.execute();
-  console.log(result);
   return res.status(200).json(result);
 });
+
 export const getOne = catchAsync(async (req, res, next) => {
   const features = new ApiFeatures(DiscountCode, req.query, req.role)
     .addManualFilters({ _id: req.params.id })
@@ -41,12 +46,13 @@ export const create = catchAsync(async (req, res, next) => {
     data: discountCode,
   });
 });
+
 export const update = catchAsync(async (req, res, next) => {
   const discountCode = await DiscountCode.findByIdAndUpdate(
     req.params.id,
     req.body,
     {
-      runValidator: true,
+      runValidators: true, // FIX #7: was "runValidator"
       new: true,
     },
   );
@@ -60,7 +66,7 @@ export const update = catchAsync(async (req, res, next) => {
 export const remove = catchAsync(async (req, res, next) => {
   const discountCode = await DiscountCode.findById(req.params.id);
   if (discountCode.userIdsUsed.length > 0) {
-    return next(new HandleERROR("you can't deleted this discount code", 400));
+    return next(new HandleERROR("you can't delete this discount code", 400));
   }
   await DiscountCode.findByIdAndDelete(req.params.id);
   return res.status(201).json({
@@ -71,11 +77,13 @@ export const remove = catchAsync(async (req, res, next) => {
 });
 
 export const validateCode = (userId, totalPrice, discountCode) => {
-  let error = [];
-  let now=new Date()
+  const error = [];
+  const now = new Date();
+
   const userUsed = discountCode.userIdsUsed?.filter(
-    (item) => item.toString() == userId,
-  )?.length;
+    (item) => item.toString() === userId.toString(),
+  ).length;
+
   if (!discountCode.isPublished) {
     error.push("discount code unavailable");
   }
@@ -86,43 +94,53 @@ export const validateCode = (userId, totalPrice, discountCode) => {
     error.push(`max price to use this code is ${discountCode.maxPrice}`);
   }
   if (userUsed >= discountCode.maxUsedCount) {
-    error.push(`used before`);
+    error.push("used before");
   }
-  if(now>discountCode.endDate || now<discountCode.startDate){
-    error.push('unavailable in this time')
+  if (now > discountCode.endDate || now < discountCode.startDate) {
+    error.push("unavailable in this time");
   }
 
   return {
-    success:error.length==0?true:false,
+    success: error.length === 0,
     error,
-  }
+  };
 };
+
 export const checkCode = catchAsync(async (req, res, next) => {
   const { code } = req.body;
   const { userId } = req;
+
   const discountCode = await DiscountCode.findOne({ code });
   if (!discountCode) {
     return next(new HandleERROR("incorrect code", 400));
   }
+
   const cart = await Cart.findOne({ userId });
-  const validate = validateCode(
-    userId,
-    cart.totalPriceAfterDiscount,
-    discountCode,
-  );
-  if(!validate.success){
+  if (!cart) {
+    return next(new HandleERROR("cart not found", 404));
+  }
+
+  // FIX #5: call validateCode and spread the RESULT object, not the function itself
+  const validate = validateCode(userId, cart.totalPriceAfterDiscount, discountCode);
+  if (!validate.success) {
     return res.status(400).json({
-        ...validateCode,message:'invalid code'
-    })
+      success: false,
+      ...validate,         // ← was "...validateCode" (spreading the function — bug fixed)
+      message: "invalid code",
+    });
   }
-  let finalPrice=cart.totalPriceAfterDiscount
-  if(discountCode.type=='amount'){
-    finalPrice-=discountCode.value
-  }else{
-    finalPrice=finalPrice*(1-discountCode.value/100)
+
+  let finalPrice = cart.totalPriceAfterDiscount;
+  if (discountCode.type === "amount") {
+    finalPrice -= discountCode.value;
+  } else {
+    finalPrice = finalPrice * (1 - discountCode.value / 100);
   }
+  // Prevent negative final price
+  finalPrice = Math.max(0, finalPrice);
+
   return res.status(200).json({
-    success:true,
-    data:finalPrice
-  })
+    success: true,
+    data: finalPrice,
+  });
 });

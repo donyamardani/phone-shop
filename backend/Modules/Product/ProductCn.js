@@ -1,176 +1,23 @@
-// import ApiFeatures, { catchAsync, HandleERROR } from "vanta-api";
-// import Product from "./ProductMd.js";
-// import { __dirname } from "../../app.js";
-// import fs from "fs";
-// import User from "../User/UserMd.js";
-// import ProductVariant from "../ProductVariant/ProductVariantMd.js";
-// import Comment from "../Comment/CommentMd.js";
-// export const getAll = catchAsync(async (req, res, next) => {
-//   const features = new ApiFeatures(Product, req.query, req.role)
-//     .addManualFilters({
-//       ...(req.query?.search
-//         ? { title: { $regex: req.query.search, $options: "i" } }
-//         : {}),
-//       ...(req.role == "admin" || req.role == "superAdmin"
-//         ? {}
-//         : { isPublished: true }),
-//     })
-//     .filter()
-//     .sort()
-//     .limitFields()
-//     .paginate()
-//     .populate([
-//   {
-//     path: "productVariantIds",
-//     populate: { path: "variantIds" },
-//   },
-//   {
-//     path: "defaultProductVariantId",
-//     populate: { path: "variantIds" },
-//   },
-//   { path: "categoryId" },
-//   { path: "brandId" },
-// ])
-   
-//   const result = await features.execute();
-//   return res.status(200).json(result);
-// });
-
-// export const getOne = catchAsync(async (req, res, next) => {
-//   const product = await Product.findById(req.params.id)
-//   .populate([
-//   {
-//     path: "productVariantIds",
-//     populate: { path: "variantIds" },
-//   },
-//   {
-//     path: "defaultProductVariantId",
-//     populate: { path: "variantIds" },
-//   },
-//   { path: "categoryId" },
-//   { path: "brandId" },
-// ])
-   
-
-//   if (!product) {
-//     return next(new HandleERROR("product not found", 404));
-//   }
-
-//   let isFavorite = false;
-//   let isBought = false;
-//   let isRated = false;
-
-//   if (req.userId) {
-//     const user = await User.findById(req.userId);
-
-//     isFavorite = user.favoriteProductIds?.some(
-//       (item) => item.toString() === req.params.id
-//     );
-
-//     isBought = user.boughtProductIds?.some(
-//       (item) => item.toString() === req.params.id
-//     );
-
-//     isRated = user.ratedProductIds?.some(
-//       (item) => item.toString() === req.params.id
-//     );
-//   }
-// return res.status(200).json({
-//   success:true,
-//   product,
-//   meta:{
-//     isFavorite,
-//     isBought,
-//     isRated
-//   }
-// })
-// });
-// export const create = catchAsync(async (req, res, next) => {
-//   const product = await Product.create(req.body);
-//   return res.status(201).json({
-//     success: true,
-//     message: "product created successfully",
-//     data: product,
-//   });
-// });
-// export const update = catchAsync(async (req, res, next) => {
-//   const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
-//     runValidators: true,
-//     new: true,
-//   });
-//   return res.status(201).json({
-//     success: true,
-//     message: "product updated successfully",
-//     data: product,
-//   });
-// });
-
-// export const remove = catchAsync(async (req, res, next) => {
-//   const product = await Product.findById(req.params.id);
-//   if (!product) {
-//   return next(new HandleERROR("product not found",404));
-// }
-//   if (product.boughtCount > 0) {
-//     return next(
-//       new HandleERROR(
-//         "you can not delete this product.. please change is publish",
-//         400,
-//       ),
-//     );
-//   }
-//   await Product.findByIdAndDelete(req.params.id);
-//   for (let img of product.images) {
-//     if (fs.existsSync(`${__dirname}/Public/${img}`)) {
-//       fs.unlinkSync(`${__dirname}/Public/${img}`);
-//     }
-//   }
-//   await ProductVariant.deleteMany({ productId: req.params.id });
-//   await Comment.deleteMany({ productId: req.params.id });
-//   return res.status(201).json({
-//     success: true,
-//     message: "product deleted successfully",
-//     data: product,
-//   });
-// });
-
-// export const favorite = catchAsync(async (req, res, next) => {
-//   const user = await User.findById(req.userId);
-//   let isFav = user.favoriteProductIds.find(
-//     (item) => item.toString() == req.params.id.toString(),
-//   )
-//     ? true
-//     : false;
-//   if (isFav) {
-//     user.favoriteProductIds = user.favoriteProductIds.filter(
-//       (item) => item.toString() != req.params.id.toString(),
-//     );
-//   } else {
-//     user.favoriteProductIds.push(req.params.id);
-//   }
-//   await user.save();
-//   return res.status(200).json({
-//     success: true,
-//     message: isFav
-//       ? "product removed from your favorite list"
-//       : "add to favorite list",
-//   });
-// });
-  
-
 import ApiFeatures, { catchAsync, HandleERROR } from "vanta-api";
 import Product from "./ProductMd.js";
 import { __dirname } from "../../app.js";
 import fs from "fs";
 import User from "../User/UserMd.js";
 import ProductVariant from "../ProductVariant/ProductVariantMd.js";
-import Comment from "../Comment/CommentMd.js";// ApiFeature(2).txt - getAll
+import Comment from "../Comment/CommentMd.js";
+
 export const getAll = catchAsync(async (req, res, next) => {
-  const features = new ApiFeatures(Product, req.query, req.role)
+  // FIX: "search" is not in vanta-api's RESERVED_QUERY_KEYS, so leaving it in
+  // req.query causes ApiFeatures to also add a literal { search: <value> }
+  // match filter (since no document has a "search" field, this always
+  // returns 0 results). Strip it out before constructing ApiFeatures.
+  const { search, ...restQuery } = req.query;
+  const features = new ApiFeatures(Product, restQuery, req.role)
     .addManualFilters({
-      ...(req.query?.search
-        ? { title: { $regex: req.query.search, $options: "i" } }
+      ...(search
+        ? { title: { $regex: search, $options: "i" } }
         : {}),
-      ...(req.role == "admin" || req.role == "superAdmin"
+      ...(req.role === "admin" || req.role === "superAdmin"
         ? {}
         : { isPublished: true }),
     })
@@ -183,36 +30,43 @@ export const getAll = catchAsync(async (req, res, next) => {
       { path: "categoryId" },
       { path: "brandId" },
     ]);
-  
+
   const result = await features.execute();
-  
-  // ✅ اضافه کردن productVariantIds به response
-  // یا populate آن در query (اگر نیاز دارید)
   return res.status(200).json(result);
-});export const getOne = catchAsync(async (req, res, next) => {
+});
+
+export const getOne = catchAsync(async (req, res, next) => {
   const product = await Product.findById(req.params.id)
     .populate({
-      path: 'productVariantIds',
+      path: "productVariantIds",
       populate: {
-        path: 'variantIds',  // populate variantIds داخل ProductVariant
-        select: 'value title' 
-      }
+        path: "variantIds",
+        select: "value title",
+      },
     })
-    .populate('categoryId')
-    .populate('brandId');
+    .populate("categoryId")
+    .populate("brandId");
 
   if (!product) {
     return next(new HandleERROR("product not found", 404));
   }
 
-  let isFavorite = false, isBought = false, isRated = false;
+  let isFavorite = false;
+  let isBought = false;
+  let isRated = false;
 
   if (req.userId) {
     const user = await User.findById(req.userId);
     if (user) {
-      isFavorite = user.favoriteProductIds?.some(id => id.toString() === req.params.id);
-      isBought = user.boughtProductIds?.some(id => id.toString() === req.params.id);
-      isRated = user.ratedProductIds?.some(id => id.toString() === req.params.id);
+      isFavorite = user.favoriteProductIds?.some(
+        (id) => id.toString() === req.params.id,
+      );
+      isBought = user.boughtProductIds?.some(
+        (id) => id.toString() === req.params.id,
+      );
+      isRated = user.ratedProductIds?.some(
+        (id) => id.toString() === req.params.id,
+      );
     }
   }
 
@@ -221,7 +75,7 @@ export const getAll = catchAsync(async (req, res, next) => {
     data: product,
     isFavorite,
     isBought,
-    isRated
+    isRated,
   });
 });
 
@@ -233,12 +87,16 @@ export const create = catchAsync(async (req, res, next) => {
     data: product,
   });
 });
+
 export const update = catchAsync(async (req, res, next) => {
   const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
-    runValidator: true,
+    runValidators: true, // FIX #7: was "runValidator" (missing 's') — Mongoose silently ignored it
     new: true,
   });
-  return res.status(201).json({
+  if (!product) {
+    return next(new HandleERROR("product not found", 404));
+  }
+  return res.status(200).json({
     success: true,
     message: "product updated successfully",
     data: product,
@@ -246,24 +104,28 @@ export const update = catchAsync(async (req, res, next) => {
 });
 
 export const remove = catchAsync(async (req, res, next) => {
+  // FIX #3: null check BEFORE accessing .boughtCount — previously crashed when product didn't exist
   const product = await Product.findById(req.params.id);
+  if (!product) {
+    return next(new HandleERROR("product not found", 404));
+  }
   if (product.boughtCount > 0) {
     return next(
       new HandleERROR(
-        "you can not delete this product.. please change is publish",
+        "you can not delete this product. please change isPublished instead",
         400,
       ),
     );
   }
   await Product.findByIdAndDelete(req.params.id);
-  for (let img of product.images) {
+  for (const img of product.images) {
     if (fs.existsSync(`${__dirname}/Public/${img}`)) {
       fs.unlinkSync(`${__dirname}/Public/${img}`);
     }
   }
   await ProductVariant.deleteMany({ productId: req.params.id });
   await Comment.deleteMany({ productId: req.params.id });
-  return res.status(201).json({
+  return res.status(200).json({
     success: true,
     message: "product deleted successfully",
     data: product,
@@ -272,14 +134,12 @@ export const remove = catchAsync(async (req, res, next) => {
 
 export const favorite = catchAsync(async (req, res, next) => {
   const user = await User.findById(req.userId);
-  let isFav = user.favoriteProductIds.find(
-    (item) => item.toString() == req.params.id.toString(),
-  )
-    ? true
-    : false;
+  const isFav = user.favoriteProductIds.some(
+    (item) => item.toString() === req.params.id.toString(),
+  );
   if (isFav) {
     user.favoriteProductIds = user.favoriteProductIds.filter(
-      (item) => item.toString() != req.params.id.toString(),
+      (item) => item.toString() !== req.params.id.toString(),
     );
   } else {
     user.favoriteProductIds.push(req.params.id);
