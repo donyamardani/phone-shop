@@ -12,7 +12,6 @@ export default function DiscountProduct() {
 
   useEffect(() => {
     (async () => {
-     
       const result = await FetchData(
         "product-variants?sort=-discountPercent&limit=10&page=1&populate=productId,variantIds"
       );
@@ -37,14 +36,15 @@ export default function DiscountProduct() {
   )) || [];
 
   return (
-    <div className="w-full h-full relative max-w-7xl mx-auto px-2 py-8 sm:px-6 lg:px-8 bg-linear-to-br from-blue-50 to-purple-50 rounded-2xl shadow-xl my-10">
-      <h2 className="text-3xl font-extrabold text-center text-gray-800 mb-8">
-        🔥 Special Discount Products 🔥
+    <div dir="rtl" className="w-full h-full relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 bg-gradient-to-br from-[#FDF6E9] to-[#F7F4EC] rounded-2xl shadow-inner my-6 sm:my-10">
+      <h2 className="text-2xl sm:text-3xl font-extrabold text-center text-[#132242] mb-8">
+        پیشنهادهای شگفت‌انگیز 🔥
       </h2>
-      
+
       {products.length > 0 && (
         <Swiper
           modules={[Navigation]}
+          dir="rtl"
           navigation={true}
           loop={products.length > 3}
           spaceBetween={10}

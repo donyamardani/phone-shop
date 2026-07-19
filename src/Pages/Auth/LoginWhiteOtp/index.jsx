@@ -13,8 +13,6 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
   const inputsRef = useRef([]);
   const dispatch = useDispatch();
 
-  /* ================= OTP HANDLERS ================= */
-
   const handleOtpChange = (value, index) => {
     if (!/^[0-9]?$/.test(value)) return;
 
@@ -33,8 +31,6 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
     }
   };
 
-  /* ================= TIMER ================= */
-
   useEffect(() => {
     let interval;
 
@@ -51,25 +47,21 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
     return () => clearInterval(interval);
   }, [timer, resendDisabled]);
 
-  /* ================= VERIFY ================= */
- 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    
+
     const code = otp.join("");
 
     if (!phoneNumber?.trim()) {
-      notify("error", "Phone number not found");
+      notify("error", "شماره موبایل یافت نشد");
       setLoading(false);
-     
       return;
     }
 
     if (code.length !== 6) {
-      notify("error", "Enter complete 6-digit code");
+      notify("error", "کد ۶ رقمی را کامل وارد کنید");
       setLoading(false);
-     
       return;
     }
 
@@ -83,17 +75,13 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
       notify("error", result.message);
       setOtp(["", "", "", "", "", ""]);
       setLoading(false);
-      
       return;
     }
 
     notify("success", result.message);
     dispatch(login(result.data));
     setLoading(false);
-    
   };
-
-  /* ================= RESEND ================= */
 
   const resendCode = async () => {
     const result = await FetchData("auth/resend-code", {
@@ -117,38 +105,35 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
     return `${m}:${s < 10 ? "0" : ""}${s}`;
   };
 
-  /* ================= UI ================= */
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <div className="w-full max-w-md bg-white/80 backdrop-blur-lg border border-gray-200 rounded-2xl shadow-lg p-8">
+    <div dir="rtl" className="min-h-screen flex items-center justify-center bg-[#F7F4EC] px-4">
+      <div className="w-full max-w-md bg-white border border-gray-100 rounded-2xl shadow-xl p-6 sm:p-8">
 
-        <h2 className="text-2xl font-bold text-center mb-6 bg-linear-to-r from-indigo-500 to-teal-500 text-transparent bg-clip-text">
-          Verify Your Number
+        <h2 className="text-xl sm:text-2xl font-bold text-center mb-6 text-[#132242]">
+          تأیید شماره موبایل
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-6">
 
-          {/* Phone Number */}
           <div>
             <label className="text-sm text-gray-600 mb-1 block">
-              Phone Number
+              شماره موبایل
             </label>
             <input
               type="text"
               readOnly
+              dir="ltr"
               value={phoneNumber}
-              className="w-full px-4 py-2 rounded-xl border border-gray-200 bg-gray-100 text-gray-600"
+              className="w-full px-4 py-2 rounded-xl border border-gray-200 bg-gray-100 text-gray-600 text-center"
             />
           </div>
 
-          {/* OTP Boxes */}
           <div>
             <label className="text-sm text-gray-600 mb-2 block">
-              Verification Code
+              کد تأیید
             </label>
 
-            <div className="flex justify-between">
+            <div className="flex justify-between" dir="ltr">
               {otp.map((value, index) => (
                 <input
                   key={index}
@@ -158,12 +143,11 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
                   value={value}
                   onChange={(e) => handleOtpChange(e.target.value, index)}
                   onKeyDown={(e) => handleOtpKeyDown(e, index)}
-                  className="w-12 h-12 text-center text-xl font-semibold border border-gray-300 rounded-xl bg-white focus:ring-2 focus:ring-indigo-500 outline-none"
+                  className="w-10 h-12 sm:w-12 sm:h-12 text-center text-xl font-semibold border border-gray-300 rounded-xl bg-white focus:ring-2 focus:ring-[#C99A44] outline-none"
                 />
               ))}
             </div>
 
-            {/* Resend */}
             <button
               type="button"
               onClick={resendCode}
@@ -171,31 +155,27 @@ export default function LoginWithOtp({ phoneNumber, handlePageType }) {
               className={
                 "mt-3 w-full py-2 rounded-xl text-white font-semibold transition " +
                 (resendDisabled
-                  ? "bg-gray-400 cursor-not-allowed"
-                  : "bg-indigo-500 hover:bg-indigo-600")
+                  ? "bg-gray-300 cursor-not-allowed"
+                  : "bg-[#132242] hover:bg-[#0B1526]")
               }
             >
-              {resendDisabled
-                ? `Wait (${formatTimer(timer)})`
-                : "Resend Code"}
+              {resendDisabled ? `منتظر بمانید (${formatTimer(timer)})` : "ارسال مجدد کد"}
             </button>
           </div>
 
-          {/* Submit */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2 rounded-xl bg-teal-500 text-white font-semibold hover:bg-teal-600 transition disabled:opacity-50"
+            className="w-full py-2 rounded-xl bg-[#C99A44] text-white font-semibold hover:bg-[#B3852F] transition disabled:opacity-50"
           >
-            {loading ? "Verifying..." : "Login"}
+            {loading ? "در حال ورود..." : "ورود"}
           </button>
 
-          {/* Wrong number */}
           <p
             onClick={() => handlePageType("first-step")}
-            className="text-center text-sm text-teal-600 hover:text-teal-700 cursor-pointer"
+            className="text-center text-sm text-[#C99A44] hover:text-[#B3852F] cursor-pointer"
           >
-            Wrong number? Click here
+            شماره اشتباه است؟ اینجا کلیک کنید
           </p>
 
         </form>

@@ -1,93 +1,92 @@
-import React from "react";
-import { FaInstagram, FaTelegramPlane, FaWhatsapp } from "react-icons/fa";
+import React from 'react'
+import { FaInstagram, FaTelegramPlane, FaWhatsapp } from 'react-icons/fa'
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-100 text-gray-700 mt-16 border-t border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        
-        {/* Brand / About */}
+    <footer dir="rtl" className="bg-[#F7F4EC] text-[#1F2430] mt-16 border-t border-gray-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 text-right">
+
+        {/* درباره ما */}
         <div>
-          <h3 className="text-gray-900 text-xl font-bold mb-4">Mobile Store</h3>
-          <p className="text-sm leading-7 text-gray-600">
-            Your trusted destination for the latest smartphones, accessories, and
-            unbeatable deals from top brands like Apple, Samsung, Xiaomi, and more.
+          <h3 className="text-[#132242] text-xl font-bold mb-4">فروشگاه موبایل</h3>
+          <p className="text-sm leading-8 text-gray-600">
+            مقصد مطمئن شما برای خرید جدیدترین گوشی‌های هوشمند، لوازم جانبی و بهترین تخفیف‌ها از
+            برندهای معتبری مانند اپل، سامسونگ، شیائومی و بسیاری دیگر.
           </p>
         </div>
 
-        {/* Quick Links */}
+        {/* لینک‌های سریع */}
         <div>
-          <h3 className="text-gray-900 text-lg font-semibold mb-4">Quick Links</h3>
+          <h3 className="text-[#132242] text-lg font-semibold mb-4">دسترسی سریع</h3>
           <ul className="space-y-3 text-sm">
             <li>
-              <a href="/" className="hover:text-black transition">
-                Home
+              <a href="/" className="hover:text-[#C99A44] transition">
+                خانه
               </a>
             </li>
             <li>
-              <a href="/products" className="hover:text-black transition">
-                Products
+              <a href="/products/all/all-category" className="hover:text-[#C99A44] transition">
+                محصولات
               </a>
             </li>
             <li>
-              <a href="/discounts" className="hover:text-black transition">
-                Discounts
+              <a href="/products/all/all-category" className="hover:text-[#C99A44] transition">
+                تخفیف‌های ویژه
               </a>
             </li>
             <li>
-              <a href="/about" className="hover:text-black transition">
-                About Us
+              <a href="/" className="hover:text-[#C99A44] transition">
+                درباره ما
               </a>
             </li>
             <li>
-              <a href="/contact" className="hover:text-black transition">
-                Contact Us
+              <a href="/" className="hover:text-[#C99A44] transition">
+                تماس با ما
               </a>
             </li>
           </ul>
         </div>
 
-        {/* Categories */}
+        {/* دسته‌بندی‌ها */}
         <div>
-          <h3 className="text-gray-900 text-lg font-semibold mb-4">Categories</h3>
+          <h3 className="text-[#132242] text-lg font-semibold mb-4">دسته‌بندی‌ها</h3>
           <ul className="space-y-3 text-sm">
             <li>
-              <a href="/category/apple" className="hover:text-black transition">
-                Apple Phones
+              <a href="/products/all/all-category" className="hover:text-[#C99A44] transition">
+                گوشی‌های اپل
               </a>
             </li>
             <li>
-              <a href="/category/samsung" className="hover:text-black transition">
-                Samsung Phones
+              <a href="/products/all/all-category" className="hover:text-[#C99A44] transition">
+                گوشی‌های سامسونگ
               </a>
             </li>
             <li>
-              <a href="/category/xiaomi" className="hover:text-black transition">
-                Xiaomi Phones
+              <a href="/products/all/all-category" className="hover:text-[#C99A44] transition">
+                گوشی‌های شیائومی
               </a>
             </li>
             <li>
-              <a href="/category/accessories" className="hover:text-black transition">
-                Accessories
+              <a href="/products/all/all-category" className="hover:text-[#C99A44] transition">
+                لوازم جانبی
               </a>
             </li>
             <li>
-              <a href="/category/new-arrivals" className="hover:text-black transition">
-                New Arrivals
+              <a href="/products/all/all-category" className="hover:text-[#C99A44] transition">
+                جدیدترین‌ها
               </a>
             </li>
           </ul>
         </div>
 
-        {/* Contact */}
+        {/* تماس با ما */}
         <div>
-          <h3 className="text-gray-900 text-lg font-semibold mb-4">Contact Us</h3>
-
-          <p className="text-sm text-gray-600 mb-2">Phone: +1 234 567 890</p>
-          <p className="text-sm text-gray-600 mb-4">Email: support@mobilestore.com</p>
-          <p className="text-sm text-gray-600 mb-6">
-            Mon - Sat: 9:00 AM - 8:00 PM
+          <h3 className="text-[#132242] text-lg font-semibold mb-4">تماس با ما</h3>
+          <p className="text-sm text-gray-600 mb-2">تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+          <p className="text-sm text-gray-600 mb-4" dir="ltr" style={{ textAlign: 'right' }}>
+            ایمیل: support@mobilestore.com
           </p>
+          <p className="text-sm text-gray-600 mb-6">شنبه تا پنج‌شنبه: ۹ صبح تا ۸ شب</p>
 
           <div className="flex items-center gap-4 text-xl">
             <a
@@ -95,24 +94,25 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               className="hover:text-pink-500 transition"
+              aria-label="اینستاگرام"
             >
               <FaInstagram />
             </a>
-
             <a
               href="https://telegram.org"
               target="_blank"
               rel="noreferrer"
               className="hover:text-sky-500 transition"
+              aria-label="تلگرام"
             >
               <FaTelegramPlane />
             </a>
-
             <a
               href="https://whatsapp.com"
               target="_blank"
               rel="noreferrer"
               className="hover:text-green-500 transition"
+              aria-label="واتساپ"
             >
               <FaWhatsapp />
             </a>
@@ -120,10 +120,10 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
+      {/* پایین فوتر */}
       <div className="border-t border-gray-200 py-4 text-center text-sm text-gray-500">
-        © 2026 Mobile Store. All rights reserved.
+        © ۲۰۲۶ فروشگاه موبایل. تمامی حقوق محفوظ است.
       </div>
     </footer>
-  );
+  )
 }

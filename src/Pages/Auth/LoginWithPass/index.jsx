@@ -14,13 +14,13 @@ export default function LoginWithPass({ phoneNumber, handlePageType }) {
     setLoading(true);
 
     if (!phoneNumber.trim()) {
-      notify("error", "Phone number is missing");
+      notify("error", "شماره موبایل یافت نشد");
       setLoading(false);
       return;
     }
 
     if (!password.trim()) {
-      notify("error", "Password is missing");
+      notify("error", "رمز عبور را وارد کنید");
       setLoading(false);
       return;
     }
@@ -43,58 +43,55 @@ export default function LoginWithPass({ phoneNumber, handlePageType }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <div className="w-full max-w-md backdrop-blur-lg bg-white/80 border border-gray-200 rounded-2xl shadow-xl p-8">
-        
-        <h2 className="text-center text-2xl font-bold mb-6 bg-linear-to-r from-teal-500 to-indigo-500 bg-clip-text text-transparent">
-          Login With Password
+    <div dir="rtl" className="min-h-screen flex items-center justify-center bg-[#F7F4EC] px-4">
+      <div className="w-full max-w-md bg-white border border-gray-100 rounded-2xl shadow-xl p-6 sm:p-8">
+
+        <h2 className="text-center text-xl sm:text-2xl font-bold mb-6 text-[#132242]">
+          ورود با رمز عبور
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          
-          {/* Phone */}
+
           <div>
             <label className="block text-sm text-gray-600 mb-1">
-              Phone Number
+              شماره موبایل
             </label>
             <input
               type="text"
               readOnly
+              dir="ltr"
               value={phoneNumber}
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl bg-gray-100 text-gray-600 cursor-not-allowed"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl bg-gray-100 text-gray-600 text-center cursor-not-allowed"
             />
           </div>
 
-          {/* Password */}
           <div>
             <label className="block text-sm text-gray-600 mb-1">
-              Password
+              رمز عبور
             </label>
             <input
               type="password"
-              placeholder="Enter your password"
+              placeholder="رمز عبور خود را وارد کنید"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+              className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C99A44] transition"
               required
             />
           </div>
 
-          {/* Submit */}
           <button
             type="submit"
             disabled={loading || !password.trim()}
-            className="w-full py-2 rounded-xl bg-teal-500 text-white font-semibold hover:bg-teal-600 active:scale-[.97] transition disabled:opacity-60"
+            className="w-full py-2 rounded-xl bg-[#132242] text-white font-semibold hover:bg-[#0B1526] active:scale-[.98] transition disabled:opacity-60"
           >
-            {loading ? "Logging in..." : "Login"}
+            {loading ? "در حال ورود..." : "ورود"}
           </button>
 
-          {/* Forget Password */}
           <p
             onClick={() => handlePageType("forget-pass")}
-            className="text-center text-sm text-teal-600 hover:text-teal-700 cursor-pointer mt-3"
+            className="text-center text-sm text-[#C99A44] hover:text-[#B3852F] cursor-pointer mt-3"
           >
-            Forgot password? Click here
+            رمز عبور را فراموش کرده‌اید؟
           </p>
         </form>
       </div>

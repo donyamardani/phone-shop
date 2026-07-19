@@ -9,20 +9,23 @@ export default function CategoryCard({ id, title, image }) {
       onClick={() =>
         navigate(`/products/${id}/${title.replaceAll(" ", "-")}`)
       }
-      className="cursor-pointer group bg-white shadow-sm rounded-xl p-4 flex flex-col items-center 
-                 border border-gray-200 hover:border-indigo-500 transition duration-300"
+      dir="rtl"
+      className="cursor-pointer group bg-white shadow-sm rounded-xl p-4 flex flex-col items-center
+                 border border-gray-200 hover:border-[#C99A44] hover:shadow-md transition duration-300"
     >
       {image ? (
         <img
-          src={import.meta.env.VITE_BASE_FILE + image} 
+          src={import.meta.env.VITE_BASE_FILE + image}
           alt={title}
-          className="w-24 h-24 object-cover rounded-full mb-3 group-hover:scale-105 transition duration-300"
+          className="w-16 h-16 sm:w-24 sm:h-24 object-cover rounded-full mb-3 group-hover:scale-105 transition duration-300"
         />
       ) : (
-        <span className="text-gray-500 text-sm mb-3">No Picture</span>
+        <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-gray-100 flex items-center justify-center mb-3">
+          <span className="text-gray-400 text-xs">بدون تصویر</span>
+        </div>
       )}
 
-      <h2 className="text-sm font-semibold text-gray-700 group-hover:text-indigo-600 transition">
+      <h2 className="text-xs sm:text-sm font-semibold text-gray-700 group-hover:text-[#C99A44] transition text-center">
         {title}
       </h2>
     </div>
