@@ -13,80 +13,44 @@ export default function ProductCard({
 }) {
   const navigate = useNavigate();
 
-  console.log(
-  id,
-  title
-)
-  // // Determine variant type and display accordingly
-  // const renderVariants = () => {
-  //   if (!variantIds || variantIds.length === 0) return null;
-  //   console.log(variantIds)
-  //   const render = variantIds.map((vr, index) => {
-  //     if (vr.type == "color") {
-  //       return <div
-  //         key={index}
-  //         className={`w-3 h-3 rounded-full border border-gray-300 cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-blue-500 transition-all`}
-  //         style={{backgroundColor:`${vr.value}`}}
-  //         title={vr.value} // Tooltip for color name/code
-  //       ></div>;
-  //     } else {
-  //       return <span
-  //         key={index}
-  //         className="text-xs text-gray-600 px-1.5 py-0.5 border border-gray-300 rounded-sm cursor-pointer hover:bg-gray-200 transition-all"
-  //         title={vr.value}
-  //       >
-  //         {vr.value}
-  //       </span>;
-  //     }
-  //   });
-  //   return render
-  // };
+  const renderVariants = () => {
+    const variants = variantIds || [];
+    if (!variants || variants.length === 0) return null;
 
-const renderVariants = () => {
-  // ✅ پشتیبانی از هر دو ساختار
-  const variants = variantIds || [];
-  
-  if (!variants || variants.length === 0) return null;
-  
-  return variants.map((vr, index) => {
-    if (!vr) return null;
-    
-    // ✅ بررسی type و value
-    if (vr.type === "color") {
-      return (
-        <div
-          key={index}
-          className="w-3 h-3 rounded-full border border-gray-300 cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-blue-500 transition-all"
-          style={{backgroundColor: vr.value}}
-          title={vr.value}
-        />
-      );
-    } else {
+    return variants.map((vr, index) => {
+      if (!vr) return null;
+      if (vr.type === "color") {
+        return (
+          <div
+            key={index}
+            className="w-3 h-3 rounded-full border border-white shadow cursor-pointer hover:ring-2 hover:ring-offset-1 hover:ring-[#C99A44] transition-all"
+            style={{ backgroundColor: vr.value }}
+            title={vr.value}
+          />
+        );
+      }
       return (
         <span
           key={index}
-          className="text-xs text-gray-600 px-1.5 py-0.5 border border-gray-300 rounded-sm cursor-pointer hover:bg-gray-200 transition-all"
+          className="text-xs text-gray-600 bg-white/90 px-1.5 py-0.5 border border-gray-300 rounded-sm cursor-pointer hover:bg-gray-100 transition-all"
           title={vr.value}
         >
           {vr.value}
         </span>
       );
-    }
-  });
-};
- 
+    });
+  };
+
+  const formatPrice = (value) =>
+    value !== undefined ? new Intl.NumberFormat('fa-IR').format(Math.round(value)) + ' تومان' : 'نامشخص';
 
   return (
     <div
-      
-        onClick={() => {
-  console.log("navigate id:", id)
-  navigate(`/productDetails/${id}/${title.replaceAll(' ','-')}`)
-}}
-       
-      className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 ease-in-out p-4 flex flex-col h-full cursor-pointer group border border-transparent hover:border-blue-500"
+      onClick={() => navigate(`/productDetails/${id}/${title.replaceAll(' ', '-')}`)}
+      dir="rtl"
+      className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out p-3 sm:p-4 flex flex-col h-full cursor-pointer group border border-transparent hover:border-[#C99A44]"
     >
-      <div className="relative aspect-square mb-4 overflow-hidden rounded-lg">
+      <div className="relative aspect-square mb-3 sm:mb-4 overflow-hidden rounded-lg">
         <img
           src={import.meta.env.VITE_BASE_FILE + image}
           alt={title}
@@ -95,50 +59,41 @@ const renderVariants = () => {
           onError={(e) => {
             e.target.onerror = null;
             e.target.src = "/placeholder-image.png";
-          }} // Basic error handling for image load
+          }}
         />
         {discountPercent > 0 && (
-          <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow z-10">
-            -{discountPercent}%
+          <span className="absolute top-2 right-2 bg-[#D64545] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow z-10">
+            {discountPercent}%-
           </span>
         )}
-        <div className="absolute bottom-2 left-2 flex flex-wrap gap-1.5">
+        <div className="absolute bottom-2 right-2 flex flex-wrap gap-1.5 justify-end">
           {renderVariants()}
         </div>
       </div>
 
-      <div className="flex flex-col grow justify-between">
+      <div className="flex flex-col grow justify-between text-right">
         <div>
-          <h2 className="text-gray-800 font-semibold text-lg mb-1 line-clamp-2">
+          <h2 className="text-[#1F2430] font-semibold text-base sm:text-lg mb-1 line-clamp-2">
             {title}
           </h2>
-          {avgRating && (
-            <div className="flex items-center mb-2">
-              <span className="text-gray-500 text-sm ml-1">
-                ({avgRating.toFixed(1)})
-              </span>
+          {avgRating > 0 && (
+            <div className="flex items-center gap-1 mb-2 justify-end">
+              <span className="text-amber-500">⭐</span>
+              <span className="text-gray-500 text-sm">{avgRating.toFixed(1)}</span>
             </div>
           )}
         </div>
 
         <div className="mt-auto pt-3">
-          <div className="flex items-baseline gap-2">
+          <div className="flex items-baseline gap-2 flex-row-reverse justify-end">
             <span
-              className={`text-red-600 font-bold text-xl ${discountPercent > 0 ? "" : "text-gray-800"}`}
+              className={`font-bold text-lg sm:text-xl ${discountPercent > 0 ? "text-[#D64545]" : "text-[#1F2430]"}`}
             >
-              {priceAfterDiscount !== undefined
-                ? new Intl.NumberFormat("en-US", {
-                    style: "currency",
-                    currency: "USD",
-                  }).format(priceAfterDiscount)
-                : "N/A"}
+              {formatPrice(priceAfterDiscount)}
             </span>
             {discountPercent > 0 && (
-              <del className="text-gray-500 text-sm">
-                {new Intl.NumberFormat("en-US", {
-                  style: "currency",
-                  currency: "USD",
-                }).format(price)}
+              <del className="text-gray-400 text-xs sm:text-sm">
+                {formatPrice(price)}
               </del>
             )}
           </div>

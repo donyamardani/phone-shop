@@ -10,14 +10,13 @@ export default function CategorySection() {
     (async () => {
       const result = await FetchData("categories?limit=10&page=1");
       setCategories(result.data);
- 
     })();
   }, []);
 
   if (!categories) return <Loading />;
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 p-4">
+    <div dir="rtl" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 pb-6">
       {categories.map((ct) => (
         <CategoryCard
           key={ct._id}

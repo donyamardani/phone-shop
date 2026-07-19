@@ -5,38 +5,35 @@ import ProductCard from "./ProductsCard";
 import Loading from "../../Components/Loading";
 
 export default function Products() {
-  const [products, setProducts] = useState([]); 
+  const [products, setProducts] = useState([]);
   const [sort, setSort] = useState("-createdAt");
   const [page, setPage] = useState(1);
-  // const [price, setPrice] = useState([0, 10000]);
-  const [productCount, setProductCount] = useState(0); 
+  const [productCount, setProductCount] = useState(0);
   const { categoryId } = useParams();
-  const itemsPerPage = 10;// Products.js
-const [price, setPrice] = useState([null, null]); 
+  const itemsPerPage = 10;
+  const [price, setPrice] = useState([null, null]);
 
-useEffect(() => {
-  (async () => {
-    const params = new URLSearchParams();
-    params.append('sort', sort);
-    params.append('page', page);
-    params.append('limit', itemsPerPage);
-    params.append('populate', 'defaultProductVariantId,categoryId,brandId');
-    
-    // فقط اگر قیمت تنظیم شده
-    if (price[0] !== null) params.append('minPrice[$gte]', price[0]);
-    if (price[1] !== null) params.append('maxPrice[$lte]', price[1]);
-    
-    if (categoryId !== 'all') params.append('categoryId', categoryId);
+  useEffect(() => {
+    (async () => {
+      const params = new URLSearchParams();
+      params.append('sort', sort);
+      params.append('page', page);
+      params.append('limit', itemsPerPage);
+      params.append('populate', 'defaultProductVariantId,categoryId,brandId');
 
-    const result = await FetchData(`products?${params.toString()}`);
-    
+      if (price[0] !== null) params.append('minPrice[$gte]', price[0]);
+      if (price[1] !== null) params.append('maxPrice[$lte]', price[1]);
+
+      if (categoryId !== 'all') params.append('categoryId', categoryId);
+
+      const result = await FetchData(`products?${params.toString()}`);
+
       setProducts(result.data);
       setProductCount(result.count);
-  })();
-}, [sort, price, page, categoryId]);
-  console.log(products)
+    })();
+  }, [sort, price, page, categoryId]);
+
   const items = products?.map((pr) => (
-    
     <ProductCard
       avgRating={pr?.avgRating}
       variantIds={pr?.defaultProductVariantId?.variantId ? [pr.defaultProductVariantId.variantId] : []}
@@ -48,11 +45,7 @@ useEffect(() => {
       priceAfterDiscount={pr?.defaultProductVariantId?.priceAfterDiscount}
       key={pr?._id}
     />
-    
-  )
-   
-);
-
+  ));
 
   const handlePriceChange = (e, index) => {
     const newPrice = [...price];
@@ -63,70 +56,79 @@ useEffect(() => {
   const totalPages = Math.ceil(productCount / itemsPerPage);
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="flex flex-col md:flex-row justify-between items-center mb-6 bg-gray-100 p-4 rounded-lg shadow-md">
-        <div className="flex flex-col sm:flex-row gap-4 mb-4 md:mb-0 w-full md:w-auto">
+    <div dir="rtl" className="container mx-auto px-4 py-8 text-right">
+      {/* نوار فیلتر و مرتب‌سازی */}
+      <div className="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 mb-6 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+        <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
           <select
             name="sort"
-            onChange={(e) => { setSort(e.target.value); setPage(1); }} // Reset page on sort change
+            onChange={(e) => { setSort(e.target.value); setPage(1); }}
             value={sort}
-            className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C99A44] focus:border-transparent text-sm bg-white"
           >
-            <option value="-createdAt">Date</option>
-            <option value="title">A-Z</option>
-            <option value="-title">Z-A</option>
-            <option value="-avgRating">Rate</option>
+            <option value="-createdAt">جدیدترین</option>
+            <option value="title">حروف الفبا (الف تا ی)</option>
+            <option value="-title">حروف الفبا (ی تا الف)</option>
+            <option value="-avgRating">بیشترین امتیاز</option>
           </select>
 
           <div className="flex gap-2">
             <input
               type="number"
-              placeholder="Min Price"
-              value={price[0]}
+              placeholder="حداقل قیمت"
+              value={price[0] ?? ''}
               onChange={(e) => handlePriceChange(e, 0)}
-              className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent w-24"
+              className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C99A44] focus:border-transparent w-28 sm:w-32 text-sm"
             />
             <input
               type="number"
-              placeholder="Max Price"
-              value={price[1]}
+              placeholder="حداکثر قیمت"
+              value={price[1] ?? ''}
               onChange={(e) => handlePriceChange(e, 1)}
-              className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent w-24"
+              className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C99A44] focus:border-transparent w-28 sm:w-32 text-sm"
             />
           </div>
         </div>
+
+        <p className="text-sm text-gray-500 md:self-center">
+          {productCount ? `${productCount.toLocaleString('fa-IR')} محصول یافت شد` : ''}
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-       {products?.length > 0 ? items : (
-  <div className="col-span-full text-center text-gray-600 py-10">
-    No products found.
-  </div>
-)}
-
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-6">
+        {products === undefined ? (
+          <div className="col-span-full"><Loading /></div>
+        ) : products?.length > 0 ? (
+          items
+        ) : (
+          <div className="col-span-full text-center text-gray-500 py-16">
+            محصولی با این مشخصات پیدا نشد.
+          </div>
+        )}
       </div>
 
-      {/* Pagination */}
+      {/* صفحه‌بندی */}
       {productCount > itemsPerPage && (
-        <div className="flex justify-center items-center mt-8 space-x-4">
+        <div className="flex justify-center items-center mt-10 gap-4">
           <button
             onClick={() => setPage(page - 1)}
             disabled={page === 1}
-            className={`px-4 py-2 rounded-lg ${page === 1 ? 'bg-gray-300 text-gray-600 cursor-not-allowed' : 'bg-blue-500 text-white hover:bg-blue-600'}`}
+            className={`px-4 py-2 rounded-lg text-sm transition ${page === 1 ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-[#132242] text-white hover:bg-[#0B1526]'}`}
           >
-            Previous
+            قبلی
           </button>
-          <span className="text-gray-700 font-medium">Page {page} of {totalPages}</span>
+          <span className="text-gray-700 font-medium text-sm">
+            صفحه {page.toLocaleString('fa-IR')} از {totalPages.toLocaleString('fa-IR')}
+          </span>
           <button
             onClick={() => setPage(page + 1)}
             disabled={page === totalPages}
-            className={`px-4 py-2 rounded-lg ${page === totalPages ? 'bg-gray-300 text-gray-600 cursor-not-allowed' : 'bg-blue-500 text-white hover:bg-blue-600'}`}
+            className={`px-4 py-2 rounded-lg text-sm transition ${page === totalPages ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-[#132242] text-white hover:bg-[#0B1526]'}`}
           >
-            Next
+            بعدی
           </button>
         </div>
       )}
     </div>
   );
 }
-
