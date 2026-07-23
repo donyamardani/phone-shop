@@ -359,8 +359,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a43"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "24e442700901af584cd5b04b"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "24e442700901af584cd5b04b"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -400,8 +406,8 @@
     "ratingCount": 52,
     "avgRating": 4.4,
     "boughtCount": 110,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 751.06,
+    "maxPrice": 751.06,
     "isPublished": true
   },
   {
@@ -414,8 +420,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a43"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "5ddaeea2099e59b121d1533b"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "5ddaeea2099e59b121d1533b"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -460,8 +472,8 @@
     "ratingCount": 91,
     "avgRating": 4.8,
     "boughtCount": 170,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 1455.09,
+    "maxPrice": 1455.09,
     "isPublished": true
   },
   {
@@ -474,8 +486,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a44"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "b4c6282163a88683f80e128b"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "b4c6282163a88683f80e128b"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -513,8 +531,8 @@
     "ratingCount": 45,
     "avgRating": 4.9,
     "boughtCount": 60,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 2349.06,
+    "maxPrice": 2349.06,
     "isPublished": true
   },
   {
@@ -527,8 +545,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a44"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "31a8837df040dfe0a1f09193"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "31a8837df040dfe0a1f09193"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -569,8 +593,8 @@
     "ratingCount": 72,
     "avgRating": 4.9,
     "boughtCount": 84,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 2374.05,
+    "maxPrice": 2374.05,
     "isPublished": true
   },
   {
@@ -642,8 +666,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a46"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "768364318cc99789cf9e8f8a"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "768364318cc99789cf9e8f8a"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -685,8 +715,8 @@
     "ratingCount": 140,
     "avgRating": 4.5,
     "boughtCount": 320,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 44.99,
+    "maxPrice": 44.99,
     "isPublished": true
   },
   {
@@ -699,8 +729,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a49"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "78306e0de5bdea31c9d1c7ba"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "78306e0de5bdea31c9d1c7ba"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -742,8 +778,8 @@
     "ratingCount": 210,
     "avgRating": 4.8,
     "boughtCount": 430,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 167.35,
+    "maxPrice": 167.35,
     "isPublished": true
   },
   {
@@ -819,8 +855,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4a"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "5c518dfc3b10b02716ae9876"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "5c518dfc3b10b02716ae9876"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -859,8 +901,8 @@
     "ratingCount": 70,
     "avgRating": 4.3,
     "boughtCount": 120,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 56.99,
+    "maxPrice": 56.99,
     "isPublished": true
   },
   {
@@ -873,8 +915,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4a"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "847295c89fb5627ae11bd920"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "847295c89fb5627ae11bd920"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -915,8 +963,8 @@
     "ratingCount": 62,
     "avgRating": 4.2,
     "boughtCount": 95,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 23.99,
+    "maxPrice": 23.99,
     "isPublished": true
   },
   {
@@ -991,8 +1039,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a45"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "da17bb7762e4253b18d583d7"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "da17bb7762e4253b18d583d7"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -1033,8 +1087,8 @@
     "ratingCount": 150,
     "avgRating": 4.7,
     "boughtCount": 280,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 310.19,
+    "maxPrice": 310.19,
     "isPublished": true
   },
   {
@@ -1047,8 +1101,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a45"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "400a4821321e4b0bff5d2813"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "400a4821321e4b0bff5d2813"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -1089,8 +1149,8 @@
     "ratingCount": 120,
     "avgRating": 4.5,
     "boughtCount": 230,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 57.59,
+    "maxPrice": 57.59,
     "isPublished": true
   },
   {
@@ -1103,8 +1163,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4b"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "e2648a1680990c2ead8f1195"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "e2648a1680990c2ead8f1195"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a52"
@@ -1142,8 +1208,8 @@
     "ratingCount": 98,
     "avgRating": 4.6,
     "boughtCount": 180,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 29,
+    "maxPrice": 29,
     "isPublished": true
   },
   {
@@ -1156,8 +1222,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4b"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "54d1da4a7ca1b139c6d34bbd"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "54d1da4a7ca1b139c6d34bbd"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -1195,8 +1267,8 @@
     "ratingCount": 85,
     "avgRating": 4.4,
     "boughtCount": 160,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 47.49,
+    "maxPrice": 47.49,
     "isPublished": true
   },
   {
@@ -1209,8 +1281,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a43"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "8ed2e42ec32826198dd7cd76"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "8ed2e42ec32826198dd7cd76"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -1252,8 +1330,8 @@
     "ratingCount": 120,
     "avgRating": 4.8,
     "boughtCount": 240,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 1655.08,
+    "maxPrice": 1655.08,
     "isPublished": true
   },
   {
@@ -1266,8 +1344,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4a"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "b0698692bba5521e3bc03892"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "b0698692bba5521e3bc03892"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -1305,8 +1389,8 @@
     "ratingCount": 210,
     "avgRating": 4.9,
     "boughtCount": 420,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 147.19,
+    "maxPrice": 147.19,
     "isPublished": true
   },
   {
@@ -1319,8 +1403,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4a"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "c1c9bb6c28b6a102b74d3fee"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "c1c9bb6c28b6a102b74d3fee"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -1358,8 +1448,8 @@
     "ratingCount": 170,
     "avgRating": 4.7,
     "boughtCount": 310,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 213.89,
+    "maxPrice": 213.89,
     "isPublished": true
   },
   {
@@ -1372,8 +1462,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4e"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "012261d372489334c9f720ce"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "012261d372489334c9f720ce"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a56"
@@ -1410,8 +1506,8 @@
     "ratingCount": 144,
     "avgRating": 4.8,
     "boughtCount": 260,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 137.99,
+    "maxPrice": 137.99,
     "isPublished": true
   },
   {
@@ -1424,8 +1520,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a44"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "e6259334ec9ffa79c5d7429b"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "e6259334ec9ffa79c5d7429b"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -1462,8 +1564,8 @@
     "ratingCount": 132,
     "avgRating": 4.8,
     "boughtCount": 210,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 379.05,
+    "maxPrice": 379.05,
     "isPublished": true
   },
   {
@@ -1596,8 +1698,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a47"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "bbd0382998e0d07fae34d922"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "bbd0382998e0d07fae34d922"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a59"
@@ -1634,8 +1742,8 @@
     "ratingCount": 118,
     "avgRating": 4.9,
     "boughtCount": 190,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 728.64,
+    "maxPrice": 728.64,
     "isPublished": true
   },
   {
@@ -1648,8 +1756,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4a"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "049d07f9da7ddc4f617986e6"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "049d07f9da7ddc4f617986e6"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a59"
@@ -1686,8 +1800,8 @@
     "ratingCount": 102,
     "avgRating": 4.7,
     "boughtCount": 175,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 328.99,
+    "maxPrice": 328.99,
     "isPublished": true
   },
   {
@@ -1700,8 +1814,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4b"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "cae3bee6ce465d3fef3dc4ae"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "cae3bee6ce465d3fef3dc4ae"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a52"
@@ -1738,8 +1858,8 @@
     "ratingCount": 188,
     "avgRating": 4.8,
     "boughtCount": 360,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 132.99,
+    "maxPrice": 132.99,
     "isPublished": true
   },
   {
@@ -1752,8 +1872,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a42"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "e26a19b0c499c32cda282756"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "e26a19b0c499c32cda282756"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -1794,8 +1920,8 @@
     "ratingCount": 300,
     "avgRating": 4,
     "boughtCount": 600,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 189.99,
+    "maxPrice": 189.99,
     "isPublished": true
   },
   {
@@ -1808,8 +1934,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a48"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "5872e15489226f2a211af57f"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "5872e15489226f2a211af57f"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a53"
@@ -1850,8 +1982,8 @@
     "ratingCount": 300,
     "avgRating": 4.8,
     "boughtCount": 400,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 229.08,
+    "maxPrice": 229.08,
     "isPublished": true
   },
   {
@@ -1864,8 +1996,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a43"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "bc32f7e87b0bc4a3563004c6"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "bc32f7e87b0bc4a3563004c6"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a56"
@@ -1903,8 +2041,8 @@
     "ratingCount": 142,
     "avgRating": 4.5,
     "boughtCount": 260,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 664.05,
+    "maxPrice": 664.05,
     "isPublished": true
   },
   {
@@ -1917,8 +2055,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a43"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "5a24fd9849eb3c13dd19f50a"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "5a24fd9849eb3c13dd19f50a"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -1959,8 +2103,8 @@
     "ratingCount": 160,
     "avgRating": 4.7,
     "boughtCount": 310,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 929.07,
+    "maxPrice": 929.07,
     "isPublished": true
   },
   {
@@ -1973,8 +2117,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a49"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "11e0c13e1278fadfe8988a97"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "11e0c13e1278fadfe8988a97"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a54"
@@ -2012,8 +2162,8 @@
     "ratingCount": 210,
     "avgRating": 4.8,
     "boughtCount": 430,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 123.45,
+    "maxPrice": 123.45,
     "isPublished": true
   },
   {
@@ -2026,8 +2176,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a48"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "5c6ec04f90e839a5c4a0f99e"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "5c6ec04f90e839a5c4a0f99e"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -2068,8 +2224,8 @@
     "ratingCount": 185,
     "avgRating": 4.5,
     "boughtCount": 390,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 55.19,
+    "maxPrice": 55.19,
     "isPublished": true
   },
   {
@@ -2082,8 +2238,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4f"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "24677c218ae597571c04ffd3"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "24677c218ae597571c04ffd3"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a51"
@@ -2124,8 +2286,8 @@
     "ratingCount": 255,
     "avgRating": 4.8,
     "boughtCount": 530,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 67.19,
+    "maxPrice": 67.19,
     "isPublished": true
   },
   {
@@ -2138,8 +2300,14 @@
     "categoryId": {
       "$oid": "6a15bdd25cf7fe2936178a4d"
     },
-    "defaultProductVariantId": null,
-    "productVariantIds": [],
+    "defaultProductVariantId": {
+      "$oid": "6eb737b32c07d67e8341c1fc"
+    },
+    "productVariantIds": [
+      {
+        "$oid": "6eb737b32c07d67e8341c1fc"
+      }
+    ],
     "variantIds": [
       {
         "$oid": "6a15bf3b5cf7fe2936178a52"
@@ -2177,8 +2345,8 @@
     "ratingCount": 140,
     "avgRating": 4.6,
     "boughtCount": 290,
-    "minPrice": null,
-    "maxPrice": null,
+    "minPrice": 19.99,
+    "maxPrice": 19.99,
     "isPublished": true
   },
   {
