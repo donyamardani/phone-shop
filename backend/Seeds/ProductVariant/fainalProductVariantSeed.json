@@ -319,5 +319,582 @@
     "priceAfterDiscount": 180.5,
     "boughtCount": 76,
     "sku": "WATCHP5-WHT-GLD"
+  },
+  {
+    "_id": {
+      "$oid": "24e442700901af584cd5b04b"
+    },
+    "productId": {
+      "$oid": "6a15c02d5cf7fe2936178a72"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a5e"
+      }
+    ],
+    "quantity": 30,
+    "price": 799,
+    "discountPercent": 6,
+    "priceAfterDiscount": 751.06,
+    "boughtCount": 110,
+    "sku": "HPPAV15-SLV-512"
+  },
+  {
+    "_id": {
+      "$oid": "5ddaeea2099e59b121d1533b"
+    },
+    "productId": {
+      "$oid": "6a15c02d5cf7fe2936178a73"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a59"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a5f"
+      }
+    ],
+    "quantity": 14,
+    "price": 1599,
+    "discountPercent": 9,
+    "priceAfterDiscount": 1455.09,
+    "boughtCount": 170,
+    "sku": "LEGION5-BLK-1TB"
+  },
+  {
+    "_id": {
+      "$oid": "b4c6282163a88683f80e128b"
+    },
+    "productId": {
+      "$oid": "6a15c02d5cf7fe2936178a74"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      }
+    ],
+    "quantity": 9,
+    "price": 2499,
+    "discountPercent": 6,
+    "priceAfterDiscount": 2349.06,
+    "boughtCount": 60,
+    "sku": "EOSR6-BLK-BODY"
+  },
+  {
+    "_id": {
+      "$oid": "31a8837df040dfe0a1f09193"
+    },
+    "productId": {
+      "$oid": "6a15c02d5cf7fe2936178a75"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a59"
+      }
+    ],
+    "quantity": 8,
+    "price": 2499,
+    "discountPercent": 5,
+    "priceAfterDiscount": 2374.05,
+    "boughtCount": 84,
+    "sku": "A7IV-BLK-BODY"
+  },
+  {
+    "_id": {
+      "$oid": "768364318cc99789cf9e8f8a"
+    },
+    "productId": {
+      "$oid": "6a15caa85cf7fe2936178aa4"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a52"
+      }
+    ],
+    "quantity": 60,
+    "price": 49.99,
+    "discountPercent": 10,
+    "priceAfterDiscount": 44.99,
+    "boughtCount": 320,
+    "sku": "QCYT13-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "78306e0de5bdea31c9d1c7ba"
+    },
+    "productId": {
+      "$oid": "6a15caa85cf7fe2936178aa5"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a53"
+      }
+    ],
+    "quantity": 40,
+    "price": 179.95,
+    "discountPercent": 7,
+    "priceAfterDiscount": 167.35,
+    "boughtCount": 430,
+    "sku": "JBLCHARGE5-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "5c518dfc3b10b02716ae9876"
+    },
+    "productId": {
+      "$oid": "6a15caa85cf7fe2936178aa7"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      }
+    ],
+    "quantity": 45,
+    "price": 59.99,
+    "discountPercent": 5,
+    "priceAfterDiscount": 56.99,
+    "boughtCount": 120,
+    "sku": "TESCORGB-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "847295c89fb5627ae11bd920"
+    },
+    "productId": {
+      "$oid": "6a15caa85cf7fe2936178aa8"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a52"
+      }
+    ],
+    "quantity": 70,
+    "price": 24.99,
+    "discountPercent": 4,
+    "priceAfterDiscount": 23.99,
+    "boughtCount": 95,
+    "sku": "HISKAWM-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "da17bb7762e4253b18d583d7"
+    },
+    "productId": {
+      "$oid": "6a15caa85cf7fe2936178aaa"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a56"
+      }
+    ],
+    "quantity": 28,
+    "price": 329.99,
+    "discountPercent": 6,
+    "priceAfterDiscount": 310.19,
+    "boughtCount": 280,
+    "sku": "GWATCH6-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "400a4821321e4b0bff5d2813"
+    },
+    "productId": {
+      "$oid": "6a15caa85cf7fe2936178aab"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a53"
+      }
+    ],
+    "quantity": 50,
+    "price": 59.99,
+    "discountPercent": 4,
+    "priceAfterDiscount": 57.59,
+    "boughtCount": 230,
+    "sku": "REDMIWATCH4-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "e2648a1680990c2ead8f1195"
+    },
+    "productId": {
+      "$oid": "6a15caa85cf7fe2936178aac"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a52"
+      }
+    ],
+    "quantity": 80,
+    "price": 29,
+    "discountPercent": 0,
+    "priceAfterDiscount": 29,
+    "boughtCount": 180,
+    "sku": "APLCHG30W"
+  },
+  {
+    "_id": {
+      "$oid": "54d1da4a7ca1b139c6d34bbd"
+    },
+    "productId": {
+      "$oid": "6a15caa85cf7fe2936178aad"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      }
+    ],
+    "quantity": 60,
+    "price": 49.99,
+    "discountPercent": 5,
+    "priceAfterDiscount": 47.49,
+    "boughtCount": 160,
+    "sku": "SAMPB20K-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "8ed2e42ec32826198dd7cd76"
+    },
+    "productId": {
+      "$oid": "6a15de545cf7fe2936178abc"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a59"
+      }
+    ],
+    "quantity": 11,
+    "price": 1799,
+    "discountPercent": 8,
+    "priceAfterDiscount": 1655.08,
+    "boughtCount": 240,
+    "sku": "ROGSTRIX-BLK-1TB"
+  },
+  {
+    "_id": {
+      "$oid": "b0698692bba5521e3bc03892"
+    },
+    "productId": {
+      "$oid": "6a15de545cf7fe2936178abd"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      }
+    ],
+    "quantity": 25,
+    "price": 159.99,
+    "discountPercent": 8,
+    "priceAfterDiscount": 147.19,
+    "boughtCount": 420,
+    "sku": "GPROXSL-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "c1c9bb6c28b6a102b74d3fee"
+    },
+    "productId": {
+      "$oid": "6a15de545cf7fe2936178abe"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      }
+    ],
+    "quantity": 18,
+    "price": 229.99,
+    "discountPercent": 7,
+    "priceAfterDiscount": 213.89,
+    "boughtCount": 310,
+    "sku": "BWIDOWV4-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "012261d372489334c9f720ce"
+    },
+    "productId": {
+      "$oid": "6a15de545cf7fe2936178abf"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a56"
+      }
+    ],
+    "quantity": 30,
+    "price": 149.99,
+    "discountPercent": 8,
+    "priceAfterDiscount": 137.99,
+    "boughtCount": 260,
+    "sku": "ANKER737-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "e6259334ec9ffa79c5d7429b"
+    },
+    "productId": {
+      "$oid": "6a15de545cf7fe2936178ac0"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      }
+    ],
+    "quantity": 40,
+    "price": 399,
+    "discountPercent": 5,
+    "priceAfterDiscount": 379.05,
+    "boughtCount": 210,
+    "sku": "HERO12-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "bbd0382998e0d07fae34d922"
+    },
+    "productId": {
+      "$oid": "6a15de545cf7fe2936178ac3"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a59"
+      }
+    ],
+    "quantity": 22,
+    "price": 759,
+    "discountPercent": 4,
+    "priceAfterDiscount": 728.64,
+    "boughtCount": 190,
+    "sku": "MINI4PRO-GRY"
+  },
+  {
+    "_id": {
+      "$oid": "049d07f9da7ddc4f617986e6"
+    },
+    "productId": {
+      "$oid": "6a15de545cf7fe2936178ac4"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a59"
+      }
+    ],
+    "quantity": 15,
+    "price": 349.99,
+    "discountPercent": 6,
+    "priceAfterDiscount": 328.99,
+    "boughtCount": 175,
+    "sku": "MSI27QRF-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "cae3bee6ce465d3fef3dc4ae"
+    },
+    "productId": {
+      "$oid": "6a15de545cf7fe2936178ac5"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a52"
+      }
+    ],
+    "quantity": 45,
+    "price": 139.99,
+    "discountPercent": 5,
+    "priceAfterDiscount": 132.99,
+    "boughtCount": 360,
+    "sku": "KINDLEPW25-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "e26a19b0c499c32cda282756"
+    },
+    "productId": {
+      "$oid": "6a15e0515cf7fe2936178ac6"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a57"
+      }
+    ],
+    "quantity": 50,
+    "price": 199.99,
+    "discountPercent": 5,
+    "priceAfterDiscount": 189.99,
+    "boughtCount": 600,
+    "sku": "REDMI12-BLU-128"
+  },
+  {
+    "_id": {
+      "$oid": "5872e15489226f2a211af57f"
+    },
+    "productId": {
+      "$oid": "6a15e0515cf7fe2936178ac8"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a53"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      }
+    ],
+    "quantity": 45,
+    "price": 249,
+    "discountPercent": 8,
+    "priceAfterDiscount": 229.08,
+    "boughtCount": 400,
+    "sku": "APLHPPRO-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "bc32f7e87b0bc4a3563004c6"
+    },
+    "productId": {
+      "$oid": "6a15e0515cf7fe2936178ac9"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a56"
+      }
+    ],
+    "quantity": 35,
+    "price": 699,
+    "discountPercent": 5,
+    "priceAfterDiscount": 664.05,
+    "boughtCount": 260,
+    "sku": "INSPIRON15-SLV-512"
+  },
+  {
+    "_id": {
+      "$oid": "5a24fd9849eb3c13dd19f50a"
+    },
+    "productId": {
+      "$oid": "6a15e0515cf7fe2936178aca"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a59"
+      }
+    ],
+    "quantity": 20,
+    "price": 999,
+    "discountPercent": 7,
+    "priceAfterDiscount": 929.07,
+    "boughtCount": 310,
+    "sku": "VICTUS-BLK-1TB"
+  },
+  {
+    "_id": {
+      "$oid": "11e0c13e1278fadfe8988a97"
+    },
+    "productId": {
+      "$oid": "6a15e0515cf7fe2936178acb"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a54"
+      }
+    ],
+    "quantity": 50,
+    "price": 129.95,
+    "discountPercent": 5,
+    "priceAfterDiscount": 123.45,
+    "boughtCount": 430,
+    "sku": "JBLFLIP6-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "5c6ec04f90e839a5c4a0f99e"
+    },
+    "productId": {
+      "$oid": "6a15e0515cf7fe2936178acc"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a52"
+      }
+    ],
+    "quantity": 55,
+    "price": 59.99,
+    "discountPercent": 8,
+    "priceAfterDiscount": 55.19,
+    "boughtCount": 390,
+    "sku": "REDMIAIRPRO-BLK"
+  },
+  {
+    "_id": {
+      "$oid": "24677c218ae597571c04ffd3"
+    },
+    "productId": {
+      "$oid": "6a15e0515cf7fe2936178acd"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a51"
+      },
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a53"
+      }
+    ],
+    "quantity": 35,
+    "price": 69.99,
+    "discountPercent": 4,
+    "priceAfterDiscount": 67.19,
+    "boughtCount": 530,
+    "sku": "PS5CTRL2-WHT"
+  },
+  {
+    "_id": {
+      "$oid": "6eb737b32c07d67e8341c1fc"
+    },
+    "productId": {
+      "$oid": "6a15e0515cf7fe2936178acf"
+    },
+    "variantIds": [
+      {
+        "$oid": "6a15bf3b5cf7fe2936178a52"
+      }
+    ],
+    "quantity": 90,
+    "price": 19.99,
+    "discountPercent": 0,
+    "priceAfterDiscount": 19.99,
+    "boughtCount": 290,
+    "sku": "SAM25WCHG"
   }
 ]
