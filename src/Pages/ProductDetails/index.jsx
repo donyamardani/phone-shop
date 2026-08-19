@@ -275,14 +275,6 @@ export default function ProductDetails() {
               </div>
             )}
 
-            <div className="mt-2 flex flex-wrap gap-3">
-              <button className="px-6 py-2.5 rounded-full bg-[#132242] text-white text-sm font-semibold shadow-md hover:bg-[#0B1526] active:bg-black transition">
-                افزودن به سبد خرید
-              </button>
-              <button className="px-6 py-2.5 rounded-full border border-gray-300 text-sm font-semibold text-gray-800 hover:border-[#C99A44] hover:text-[#C99A44] transition">
-                خرید سریع
-              </button>
-            </div>
           </div>
         </div>
       </div>

@@ -41,12 +41,12 @@ export default function MainSlider() {
           alt={sl.title}
           className="w-full h-full object-cover"
         />
-        {/* پوشش تیره با عنوان راست‌چین */}
+        {/* پوشش تیره با عنوان راست‌چین
         <div dir="rtl" className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent flex items-end justify-end p-5 sm:p-8">
           <h2 className="text-white text-lg sm:text-2xl font-bold text-right drop-shadow-md">
             {sl.title}
           </h2>
-        </div>
+        </div> */}
       </a>
     </SwiperSlide>
   ));
