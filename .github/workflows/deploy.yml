@@ -19,12 +19,12 @@ jobs:
         with:
           node-version: 20
       - name: Install and build
-        
         run: |
           npm install
           npm run build
         env:
-          VITE_API_URL: https://your-app.onrender.com
+          VITE_BASE_URL: https://phone-shop-75yc.onrender.com/api/
+          VITE_BASE_FILE: https://phone-shop-75yc.onrender.com/upload/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
