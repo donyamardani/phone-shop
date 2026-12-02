@@ -1,9 +1,9 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createHashRouter } from "react-router-dom";
 import Layout from "../Layout";
 import { Auth, Cart, Home, NotFound, ProductDetails, Products, Profile } from "../Pages";
 import Protected from "../Layout/Protected";
 import UnProtected from "../Layout/UnProtected";
-const router=createBrowserRouter([
+const router=createHashRouter([
 { path:'/',
   element:<Layout/>,
     children:[
