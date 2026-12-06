@@ -1,16 +1,73 @@
-# React + Vite
+# Phone Shop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Phone Shop is a mobile phone storefront built with React and an Express API. Browse the catalog by category, search for a phone, open its product page, and add an item to the cart.
 
-Currently, two official plugins are available:
+[Open the live demo](https://donyamardani.github.io/phone-shop/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Home page with a promotional slider, categories, and discounted products
+- Product search, category browsing, and individual product pages
+- Shopping cart and account profile
+- Password sign-in, SMS one-time codes, and password recovery
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- **Storefront** — React, Vite, Tailwind CSS, React Router, Redux Toolkit, and Swiper
+- **API** — Node.js, Express, MongoDB, and Mongoose
+- **Deployment** — GitHub Actions builds the storefront for GitHub Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+You'll need Git, Node.js 22.12 or newer, npm, and access to a MongoDB instance.
+
+### 1. Start the API
+
+```bash
+git clone https://github.com/donyamardani/phone-shop.git
+cd phone-shop/backend
+npm ci
+```
+
+Set these values in `backend/.env`. Use a database you control and a unique JWT secret for local development.
+
+```dotenv
+PORT=5001
+DATA_BASE=mongodb://127.0.0.1:27017/phone_shop
+JWT_SECRET=replace-with-a-random-local-secret
+SERVER_URL=http://localhost:5000
+FRONT_URL=http://localhost:5173
+SMS_KEY= *******
+```
+
+```bash
+npm run dev
+```
+
+The API serves [Swagger documentation](http://localhost:5001/api-docs). SMS flows require an SMS provider key configured through `SMS_KEY`. To browse a populated catalog locally, add sample products and categories to your database. Sample documents are available in [`backend/Seeds/`](backend/Seeds/).
+
+### 2. Start the storefront
+
+Open a second terminal in the `phone-shop` directory. Create `.env.local` in that directory with the following values. Keep the trailing slash on both URLs because the storefront appends API paths and image paths directly.
+
+```dotenv for frontend
+VITE_BASE_URL=http://localhost:5001/api/
+VITE_BASE_FILE=http://localhost:5001/upload/
+```
+
+```bash
+npm ci
+npm run dev
+```
+
+Open the URL Vite prints. With the default port, the storefront is available at [http://localhost:5173/phone-shop/](http://localhost:5173/phone-shop/).
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| [`src/Pages/`](src/Pages/) | Storefront, product, cart, sign-in, and profile pages |
+| [`src/Store/`](src/Store/) | Redux store and cart and authentication state |
+| [`src/Utils/FetchData.js`](src/Utils/FetchData.js) | Shared API request helper |
+| [`backend/Modules/`](backend/Modules/) | API modules for the catalog, accounts, cart, and other features |
+| [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) | GitHub Pages deployment workflow |
